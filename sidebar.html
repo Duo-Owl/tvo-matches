@@ -308,38 +308,66 @@ let generated = "";
 
 /* -------------------- BUTTON STYLES -------------------- */
 
-const greenBtnBg = `
-background: linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
+const greenBtn = `
+position: relative;
+cursor: pointer;
+width: 100%;
+align-items: center;
+background: linear-gradient(#81b64c 0%, #5d9948 100%);
 border: 0;
 border-radius: 5px;
-box-shadow: inset 0 .1rem 0 0 rgba(178,224,104,.4), inset 0 -.1rem 0 0 #45753C, 0 .1rem .2rem rgba(0,0,0,.14);
-`;
-
-const glassBtnBg = `
-background: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.05));
-border: 1px solid rgba(255,255,255,.15);
-border-radius: 5px;
-box-shadow: inset 0 .1rem 0 0 rgba(255,255,255,.08), 0 .1rem .2rem rgba(0,0,0,.14);
-`;
-
-const btnText = `
-display: flex;
-position: relative;
-height: 34px;
-box-sizing: border-box;
-padding: 8px 10px;
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+box-shadow: inset 0 1px 0 rgba(178,224,104,.4),
+            inset 0 -1px 0 #45753c,
+            inset 0 2px 4px rgba(178,224,104,.5),
+            inset 0 -2px 4px rgba(69,117,60,.5),
+            0 1px 2px rgba(0,0,0,.14),
+            0 2px 4px rgba(0,0,0,.1);
+color: #fff;
 font-size: 14px;
 font-weight: 600;
-color: white;
 justify-content: center;
-text-align: center;
+line-height: 1.1428;
 overflow: hidden;
-cursor: pointer;
+padding: 8px 10px;
+text-align: center;
+text-shadow: 0 1px 0 rgba(0,0,0,.2);
+height: 34px;
+box-sizing: border-box;
 touch-action: manipulation;
-white-space: nowrap;
+word-break: break-word;
+min-width: 68px;
+scrollbar-color: rgba(0,0,0,.45) transparent;
+scrollbar-width: thin;
 `;
 
+const glassBtn = `
+position: relative;
+cursor: pointer;
+width: 100%;
+align-items: center;
+background: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.05));
+border: 0;
+border-radius: 5px;
+box-shadow: inset 0 .1rem 0 0 rgba(255,255,255,.08),
+            0 .1rem .2rem 0 rgba(0,0,0,.14),
+            0 .2rem .4rem 0 rgba(0,0,0,.1);
+color: #fff;
+font-size: 14px;
+font-weight: 600;
+justify-content: center;
+line-height: 1.1428;
+overflow: hidden;
+padding: 8px 10px;
+text-align: center;
+text-shadow: 0 1px 0 rgba(0,0,0,.2);
+height: 34px;
+box-sizing: border-box;
+touch-action: manipulation;
+word-break: break-word;
+min-width: 86px;
+scrollbar-color: rgba(0,0,0,.45) transparent;
+scrollbar-width: thin;
+`;
 /* -------------------- GENERAL HELPERS -------------------- */
 
 function esc(value) {
@@ -410,8 +438,8 @@ function formatDate(timestamp) {
     if (!Number.isFinite(timestamp)) return "Date TBC";
 
     return new Date(timestamp).toLocaleDateString("en-AU", {
-        day: "numeric",
-        month: "short"
+        month: "short",
+        day: "numeric"
     }).toUpperCase();
 }
 
@@ -757,8 +785,8 @@ function matchCard(m, prefix, idx) {
 <div style="grid-column: 1; grid-row: span 3; height: 50px; width: 50px; border-radius: 10px;"><img src="${esc(safeUrl(m.avatar, DEFAULT_AVATAR))}" style="border-radius: 10px;" width="50" height="50" /></div>
 <div style="grid-row: span 3; display: flex; flex-direction: column; min-width: 0;">
 <div style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Chess Sans;">${esc(m.opponent)}</div>
-<div style="font-size: 12px; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(m.stats)}</div>
 <div style="font-size: 12px; color: rgba(255,255,255,.5);">${esc(m.league)}</div>
+<div style="font-size: 12px; color: rgba(255,255,255,.5);">${esc(m.stats)}</div>
 </div>
 <div style="position: absolute; right: 5px; bottom: 5px; font-size: 10px; color: rgba(255,255,255,.85); font-family: Chess Sans;"><span style="color: ${dateColor};">${date}</span> &sdot; <span style="color: ${needColor};" title="${m.currentPlayers} of ${m.totalNeeded} players registered">NEEDS ${m.needed}</span></div>
 ${overlayLink("https://www.chess.com/club/matches/" + encodeURIComponent(m.id))}
@@ -820,19 +848,19 @@ function createFragment(
 
     return `<div id="ARENA" style="width: 100%; height: 173px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; row-gap: 5px; margin-bottom: 10px;">
 <div id="ARENA-HR" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 34px; align-items: center; display: flex; width: fit-content;"><img src="https://www.chess.com/bundles/web/images/color-icons/arena-club-multi.svg" width="16" height="16" /><div style="font-family: Chess Sans;">&nbsp;Arena</div></div>
-<div id="CURRENT-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtnBg} ${btnText}">Current${overlayLink("https://www.chess.com/clubs/currentevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
-<div id="UPCOMING-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtnBg} ${btnText}">Upcoming${overlayLink("https://www.chess.com/clubs/upcomingevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
+<div id="CURRENT-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtn}">Current${overlayLink("https://www.chess.com/clubs/currentevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
+<div id="UPCOMING-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtn}">Upcoming${overlayLink("https://www.chess.com/clubs/upcomingevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
 <div id="ARENA-CARDS" style="width: 100%; height: 131px; display: flex; flex-direction: column; gap: 5px; grid-column: span 3;">${arenaCardsHtml ? "\n" + arenaCardsHtml + "\n" : ""}</div>
 </div>
 <div id="DAILY" style="width: 100%; height: ${dailyHeight}px; box-sizing: border-box; gap: 5px; display: grid; grid-template-columns: repeat(3,1fr); margin-bottom: 5px; position: relative;">
 <div id="DAILY-HR" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 34px; align-items: center; display: flex; font-family: Chess Sans; width: fit-content;"><img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="16" height="16" /><div>&nbsp;Daily</div></div>
 <div style="grid-column: span 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; min-width: 0;">
 <details name="daily-matches" open style="min-width: 0;">
-<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtnBg} ${btnText}">League</summary>
+<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtn}">League</summary>
 <div id="LEAGUE-CARDS" style="position: absolute; top: 39px; left: 0; width: 245px; display: flex; flex-direction: column; gap: 5px;">${leagueCardsHtml ? leagueCardsHtml + "\n" : ""}</div>
 </details>
 <details name="daily-matches" style="min-width: 0;">
-<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtnBg} ${btnText}">Friendly</summary>
+<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtn}">Friendly</summary>
 <div id="FRIENDLY-CARDS" style="position: absolute; top: 39px; left: 0; width: 245px; display: flex; flex-direction: column; gap: 5px;">${friendlyCardsHtml ? friendlyCardsHtml + "\n" : ""}</div>
 </details>
 </div>
