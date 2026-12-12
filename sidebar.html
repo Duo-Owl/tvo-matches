@@ -242,9 +242,6 @@ hr {
             &nbsp;Sidebar Updater
         </div>
 
-        <label class="setting-label" for="maxMatches">Maximum daily matches per category</label>
-        <input class="setting-input" id="maxMatches" type="number" min="1" max="10" value="4">
-
         <button id="generate" class="button-enter">
             Generate HTML
         </button>
@@ -285,13 +282,14 @@ import {
     MATCH_CONFIG,
     FRIENDLY_MATCH_CONFIG,
     ARENA_CONFIG,
-    CLUB_SLUG
 } from "./config.js";
 
 (() => {
 "use strict";
 
 /* -------------------- CONSTANTS -------------------- */
+
+const CLUB_SLUG = "the-vortex-order"
 
 const API = "https://api.chess.com/pub";
 
@@ -777,10 +775,7 @@ function createFragment(
 ) {
     const now = Date.now();
 
-    const maxDaily = Math.max(
-        1,
-        Math.min(10, Number($("maxMatches").value) || 4)
-    );
+    const maxDaily = 4
 
     const dailyHeight =
         39 + (maxDaily * 62) + ((maxDaily - 1) * 5);
@@ -880,6 +875,8 @@ async function loadConfiguredArenas(configs) {
 
 /* -------------------- GENERATE -------------------- */
 
+/* -------------------- GENERATE -------------------- */
+
 $("generate").addEventListener("click", async () => {
     const button = $("generate");
     const copy = $("copy");
@@ -890,11 +887,21 @@ $("generate").addEventListener("click", async () => {
 
     button.textContent = "Fetching…";
     status.className = "status";
-    status.textContent = "Fetching configured matches and arenas…";
+    status.textContent = "Loading configuration…";
 
     generated = "";
 
     try {
+        // Load configuration only after clicking Generate.
+        const {
+            MATCH_CONFIG,
+            FRIENDLY_MATCH_CONFIG,
+            ARENA_CONFIG,
+            CLUB_SLUG
+        } = await import("./config.js");
+
+        status.textContent = "Fetching configured matches and arenas…";
+
         const [
             leagueResult,
             friendlyResult,
@@ -905,20 +912,17 @@ $("generate").addEventListener("click", async () => {
             loadConfiguredArenas(ARENA_CONFIG || [])
         ]);
 
-        const leagueMatches = leagueResult.matches;
-        const friendlyMatches = friendlyResult.matches;
-
         generated = createFragment(
-            leagueMatches,
-            friendlyMatches,
+            leagueResult.matches,
+            friendlyResult.matches,
             arenas,
             CLUB_SLUG
         );
 
-        // Display the generated source as text.
+        // Display generated HTML.
         $("output").textContent = generated;
 
-        // Render the exact same generated HTML.
+        // Render the same HTML in the preview.
         $("preview").innerHTML = generated;
 
         copy.disabled = false;
@@ -936,8 +940,10 @@ $("generate").addEventListener("click", async () => {
         } else {
             status.className = "status ok";
             status.textContent =
-                `Successfully generated. ${leagueMatches.length} league matches, ` +
-                `${friendlyMatches.length} friendly matches and ${arenas.length} arenas fetched.`;
+                `Successfully generated. ` +
+                `${leagueResult.matches.length} league matches, ` +
+                `${friendlyResult.matches.length} friendly matches and ` +
+                `${arenas.length} arenas fetched.`;
         }
 
     } catch (error) {
@@ -945,12 +951,13 @@ $("generate").addEventListener("click", async () => {
         status.textContent =
             error.message || "Something went wrong while generating the sidebar.";
 
+        console.error("Sidebar generation error:", error);
+
     } finally {
         button.disabled = false;
         button.textContent = "Generate HTML";
     }
 });
-
 /* -------------------- COPY -------------------- */
 
 $("copy").addEventListener("click", async () => {
