@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sidebar Updater</title>
+<title>Private Description Updater</title>
 
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 
@@ -219,7 +219,7 @@ hr {
     <div class="large-box">
         <div class="header-text">
             <img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="24" height="24">
-            &nbsp;Sidebar Updater
+            &nbsp;Private Description Updater
         </div>
 
         <button id="generate" class="button-enter">
@@ -727,6 +727,7 @@ ${overlayLink("https://www.chess.com/club/matches/" + encodeURIComponent(m.id))}
 
 /* -------------------- COMPLETE SIDEBAR HTML -------------------- */
 
+
 function createFragment(
     leagueMatches,
     friendlyMatches,
@@ -735,69 +736,24 @@ function createFragment(
 ) {
     const now = Date.now();
 
-    const maxDaily = 4
-
-    const dailyHeight =
-        39 + (maxDaily * 62) + ((maxDaily - 1) * 5);
-
-    const validArenas = arenas
-        .filter(a =>
-            a.id &&
-            a.name &&
-            Number.isFinite(a.startTime) &&
-            a.startTime + (Number(a.time) || 24) * 3600000 > now
+    const validMatches = leagueMatches
+        .filter(m =>
+            m &&
+            m.id &&
+            Number.isFinite(m.startTime) &&
+            m.startTime > now
         )
-        .sort((a, b) => a.startTime - b.startTime)
+        .sort((a, b) =>
+            b.needed - a.needed ||
+            a.startTime - b.startTime
+        )
         .slice(0, 2);
 
-    const arenaCardsHtml = validArenas
-        .map((a, i) => arenaCard(a, i, now))
+    return validMatches
+        .map((m, i) => matchCard(m, i))
         .join("\n");
-
-    const validLeague = leagueMatches
-        .filter(m => m && m.startTime > now)
-        .sort((a, b) =>
-            a.startTime - b.startTime ||
-            a.needed - b.needed
-        )
-        .slice(0, maxDaily);
-
-    const validFriendly = friendlyMatches
-        .filter(m => m && m.startTime > now)
-        .sort((a, b) =>
-            a.startTime - b.startTime ||
-            a.needed - b.needed
-        )
-        .slice(0, maxDaily);
-
-    const leagueCardsHtml = validLeague
-        .map((m, i) => matchCard(m, "LEAGUE", i))
-        .join("\n");
-
-    const friendlyCardsHtml = validFriendly
-        .map((m, i) => matchCard(m, "FRIENDLY", i))
-        .join("\n");
-
-    return `<div id="ARENA" style="width: 100%; height: 173px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; row-gap: 5px; margin-bottom: 10px;">
-<div id="ARENA-HR" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 34px; align-items: center; display: flex; width: fit-content;"><img src="https://www.chess.com/bundles/web/images/color-icons/arena-club-multi.svg" width="16" height="16" /><div style="font-family: Chess Sans;">&nbsp;Arena</div></div>
-<div id="CURRENT-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtn}">Current${overlayLink("https://www.chess.com/clubs/currentevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
-<div id="UPCOMING-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtn}">Upcoming${overlayLink("https://www.chess.com/clubs/upcomingevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
-<div id="ARENA-CARDS" style="width: 100%; height: 131px; display: flex; flex-direction: column; gap: 5px; grid-column: span 3;">${arenaCardsHtml ? "\n" + arenaCardsHtml + "\n" : ""}</div>
-</div>
-<div id="DAILY" style="width: 100%; height: ${dailyHeight}px; box-sizing: border-box; gap: 5px; display: grid; grid-template-columns: repeat(3,1fr); margin-bottom: 5px; position: relative;">
-<div id="DAILY-HR" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 34px; align-items: center; display: flex; font-family: Chess Sans; width: fit-content;"><img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="16" height="16" /><div>&nbsp;Daily</div></div>
-<div style="grid-column: span 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; min-width: 0;">
-<details name="daily-matches" open style="min-width: 0;">
-<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtn}">League</summary>
-<div id="LEAGUE-CARDS" style="position: absolute; top: 39px; left: 0; width: 245px; display: flex; flex-direction: column; gap: 5px;">${leagueCardsHtml ? leagueCardsHtml + "\n" : ""}</div>
-</details>
-<details name="daily-matches" style="min-width: 0;">
-<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05)); border: 0px; border-radius: 5px; box-shadow: inset 0 .1rem 0 0 rgba(255, 255, 255, .08), 0 .1rem .2rem 0 rgba(0, 0, 0, .14), 0 .2rem .4rem 0 rgba(0, 0, 0, .1); color: #ffffff; font-size: 14px; font-weight: 600; justify-content: center; line-height: 1.1428; overflow: hidden; padding: 8px 10px; text-align: center; text-shadow: rgba(0, 0, 0, 0.2) 0px 1px 0px; height: 34px; box-sizing: border-box;">Friendly</summary>
-<div id="FRIENDLY-CARDS" style="position: absolute; top: 39px; left: 0; width: 245px; display: flex; flex-direction: column; gap: 5px;">${friendlyCardsHtml ? friendlyCardsHtml + "\n" : ""}</div>
-</details>
-</div>
-</div>`;
 }
+
 
 /* -------------------- FETCH CONFIGURATION -------------------- */
 
@@ -837,6 +793,7 @@ async function loadConfiguredArenas(configs) {
 
 /* -------------------- GENERATE -------------------- */
 
+
 $("generate").addEventListener("click", async () => {
     const button = $("generate");
     const copy = $("copy");
@@ -847,68 +804,44 @@ $("generate").addEventListener("click", async () => {
 
     button.textContent = "Fetching…";
     status.className = "status";
-    status.textContent = "Loading configuration…";
+    status.textContent = "Loading league matches…";
 
     generated = "";
 
     try {
-        // Load configuration only after clicking Generate.
-        const {
-            MATCH_CONFIG,
-            FRIENDLY_MATCH_CONFIG,
-            ARENA_CONFIG,
-        } = await import("./config.js");
+        const leagueResult = await loadConfiguredMatches(
+            MATCH_CONFIG || [],
+            "League"
+        );
 
-        status.textContent = "Fetching configured matches and arenas…";
-
-        const [
-            leagueResult,
-            friendlyResult,
-            arenas
-        ] = await Promise.all([
-            loadConfiguredMatches(MATCH_CONFIG || [], "League"),
-            loadConfiguredMatches(FRIENDLY_MATCH_CONFIG || [], "Friendly"),
-            loadConfiguredArenas(ARENA_CONFIG || [])
-        ]);
-
+        // Generate only the two most understaffed upcoming league matches.
         generated = createFragment(
             leagueResult.matches,
-            friendlyResult.matches,
-            arenas,
+            [],
+            [],
             CLUB_SLUG
         );
 
-        // Display generated HTML.
         $("output").textContent = generated;
-
-        // Render the same HTML in the preview.
         $("preview").innerHTML = generated;
 
-        copy.disabled = false;
+        copy.disabled = !generated;
 
-        const errors = [
-            ...leagueResult.errors,
-            ...friendlyResult.errors
-        ];
-
-        if (errors.length) {
+        if (leagueResult.errors.length) {
             status.className = "status error";
             status.textContent =
-                `Generated with ${errors.length} fetch error(s): ` +
-                errors.join(" | ");
+                `Generated with ${leagueResult.errors.length} fetch error(s): ` +
+                leagueResult.errors.join(" | ");
         } else {
             status.className = "status ok";
             status.textContent =
-                `Successfully generated. ` +
-                `${leagueResult.matches.length} league matches, ` +
-                `${friendlyResult.matches.length} friendly matches and ` +
-                `${arenas.length} arenas fetched.`;
+                `Successfully generated ${Math.min(2, leagueResult.matches.filter(m => m.startTime > Date.now()).length)} league match(es).`;
         }
 
     } catch (error) {
         status.className = "status error";
         status.textContent =
-            error.message || "Something went wrong while generating the sidebar.";
+            error.message || "Something went wrong while generating.";
 
         console.error("Sidebar generation error:", error);
 
@@ -917,6 +850,7 @@ $("generate").addEventListener("click", async () => {
         button.textContent = "Generate HTML";
     }
 });
+
 /* -------------------- COPY -------------------- */
 
 $("copy").addEventListener("click", async () => {
