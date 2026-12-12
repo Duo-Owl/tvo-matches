@@ -1,4 +1,4 @@
-const MATCH_CONFIG = [
+export const MATCH_CONFIG = [
         { id: "5008818", league: "TCMAC", totalNeeded: 20 },
         { id: "5007306", league: "PCL", totalNeeded: 10 },
         { id: "5006118", league: "1WL", totalNeeded: 18 },
@@ -7,7 +7,7 @@ const MATCH_CONFIG = [
         { id: "5006400", league: "1WL", totalNeeded: 12 }
     ];
 
-    const FRIENDLY_MATCH_CONFIG = [
+    export const FRIENDLY_MATCH_CONFIG = [
         { id: "5010478", league: "Friendly", totalNeeded: 37 },
         { id: "5011566", league: "Friendly", totalNeeded: 32 },
         { id: "5008916", league: "Friendly", totalNeeded: 12 },
@@ -16,7 +16,7 @@ const MATCH_CONFIG = [
         { id: "", league: "Friendly", totalNeeded: 0 }
     ];
  
-    const ARENA_CONFIG = [
+    export const ARENA_CONFIG = [
         { id: "31268904",
           name: "ONE WORLD League 12th Oceanian Capitals: Yaren Spring Open Multi Club Arena",
           league: "1WL",
