@@ -26,7 +26,7 @@ export const MATCH_CONFIG = [
           date: "2026-12-12T14:00:00+11:00",
           image: "https://images.chesscomfiles.com/chess-flair/chess/blitz.svg" },
      
-        { id: "h31222106",
+        { id: "31222106",
           name: "CW Live 2026 - Q4#11 Arena",
           league: "CW",
           control: "2+1",
