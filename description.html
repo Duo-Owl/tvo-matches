@@ -671,8 +671,8 @@ function arenaCard(a, idx, now) {
             : "#81b64c";
 
     const stats =
-        `${esc(a.control || "3+2")} &middot; ` +
-        `${esc(a.rated || "Rated")} &middot; ` +
+        `${esc(a.control || "3+2")} &sdot; ` +
+        `${esc(a.rated || "Rated")} &sdot; ` +
         `${esc(a.time || 24)} hrs`;
 
     return `<div id="ARENA-CARD${idx + 1}" style="border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 245px; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer; position: relative;">
