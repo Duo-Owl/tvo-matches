@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TVO Sidebar Generator</title>
+<title>Sidebar Updater</title>
 
 <style>
 @font-face {
@@ -15,39 +15,57 @@
 }
 
 :root {
-    --gradient-blue: linear-gradient(135deg,#0a0f2c,#0d1b4b,#1a2f6f);
-    --gradient-glass: linear-gradient(to bottom,rgba(255,255,255,.1),rgba(255,255,255,.05));
-    --gradient-glass-light: linear-gradient(to bottom,rgba(255,255,255,.14),rgba(255,255,255,.05));
-    --gradient-green: linear-gradient(180deg,#81B64C 0%,#5D9948 100%);
+    --gradient-blue: linear-gradient(135deg, #0a0f2c, #0d1b4b, #1a2f6f);
+    --gradient-glass: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.05));
+    --gradient-glass-light: linear-gradient(to bottom, rgba(255,255,255,.14), rgba(255,255,255,.05));
+    --gradient-green: linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
+    --gradient-green-light: linear-gradient(180deg, color-mix(in srgb, #B2E068, transparent 50%) 0%, transparent 100%), linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
     --gold: #ddb040;
     --green: #81b64c;
     --red: #FA412D;
+    --blue: #4DC3EA;
     --shade: rgba(0,0,0,.2);
     --tint: rgba(255,255,255,.2);
     --text-white: #fff;
     --text-darker: rgba(255,255,255,.5);
-    --font-main: 'Chess Sans',system-ui,-apple-system,sans-serif;
-    --font-second: -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;
+    --font-main: 'Chess Sans', system-ui, sans-serif;
+    --font-second: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
 }
 
 * {
     box-sizing: border-box;
 }
 
-html,body {
+html, body {
     margin: 0;
-    min-height: 100%;
     background: var(--gradient-blue);
+    background-color: transparent;
     color: var(--text-white);
     color-scheme: light dark;
 }
 
 body {
+    font-family: var(--font-main);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-    font-family: var(--font-main);
+}
+
+a {
+    text-decoration: none;
+    color: var(--gold);
+}
+
+a:hover {
+    filter: brightness(125%);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: rgba(255,255,255,.1);
+    margin: 15px 0;
 }
 
 ::-webkit-scrollbar {
@@ -66,6 +84,7 @@ body {
     gap: 10px;
     width: 100%;
     flex: 1;
+    background: transparent;
 }
 
 .large-box {
@@ -76,7 +95,7 @@ body {
     border: 1px solid var(--tint);
     border-radius: 8px;
     display: grid;
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     margin-top: 20px;
 }
@@ -85,9 +104,11 @@ body {
     font-family: var(--font-main);
     font-weight: 700;
     font-size: 24px;
+    margin-bottom: 6px;
     display: flex;
     align-items: center;
-    min-height: 24px;
+    height: 24px;
+    grid-column: span 2;
 }
 
 .small-box {
@@ -98,23 +119,10 @@ body {
     font-family: var(--font-second);
     font-size: 15px;
     color: var(--text-darker);
-    min-width: 0;
-}
-
-#preview {
-    color: white;
-    overflow: hidden;
-    min-width: 0;
-}
-
-#output {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    max-height: 600px;
-    overflow: auto;
-    line-height: 1.5;
-    color: rgba(255,255,255,.8);
-    user-select: text;
+    display: grid;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: span 2;
 }
 
 .button-enter {
@@ -122,11 +130,12 @@ body {
     font-family: var(--font-main);
     border-radius: .5rem;
     padding: 10px;
-    display: flex;
     align-items: center;
     justify-content: center;
+    display: flex;
     cursor: pointer;
     color: white;
+    box-shadow: inset 0 .1rem 0 0 color-mix(in srgb, #B2E068, transparent 60%), inset 0 -.1rem 0 0 #45753C, inset 0 .2rem .4rem 0 color-mix(in srgb, #B2E068, transparent 50%), inset 0 -.2rem .4rem 0 color-mix(in srgb, #45753C, transparent 50%), 0 .1rem .2rem 0 rgba(0,0,0,.14), 0 .2rem .4rem 0 rgba(0,0,0,.1);
     width: 100%;
     border: 0;
     font-size: 15px;
@@ -134,26 +143,7 @@ body {
 }
 
 .button-enter:hover {
-    filter: brightness(1.1);
-}
-
-.button-copy {
-    cursor: pointer;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--gradient-glass);
-    border: 0;
-    border-radius: .5rem;
-    color: white;
-    font-size: 15px;
-    padding: 10px;
-    font-family: var(--font-main);
-}
-
-.button-copy:hover {
-    background: var(--gradient-glass-light);
+    background: var(--gradient-green-light);
 }
 
 .button-enter:disabled,
@@ -162,16 +152,34 @@ body {
     cursor: not-allowed;
 }
 
-.action-row {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 10px;
+.button-copy {
+    cursor: pointer;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background: var(--gradient-glass);
+    border: 0;
+    border-radius: .5rem;
+    box-shadow: inset 0 .1rem 0 0 rgba(255,255,255,.08), 0 .1rem .2rem 0 rgba(0,0,0,.14), 0 .2rem .4rem 0 rgba(0,0,0,.1);
+    color: white;
+    font-size: 15px;
+    overflow: hidden;
+    padding: 10px;
+    text-align: center;
+    text-shadow: 0 .1rem 0 rgba(0,0,0,.2);
+    font-family: var(--font-main);
+}
+
+.button-copy:hover {
+    filter: brightness(1.2);
 }
 
 .status {
     font-family: var(--font-second);
     font-size: 14px;
     color: var(--text-darker);
+    grid-column: span 2;
 }
 
 .status.ok {
@@ -182,55 +190,86 @@ body {
     color: var(--red);
 }
 
-@media(max-width:500px) {
-    .large-box {
-        padding: 14px;
-        margin-top: 12px;
-    }
+.preview-stage {
+    display: block;
+    overflow-x: auto;
+    overflow-y: visible;
+    width: 100%;
+    min-height: 100px;
+    color: white;
+}
 
-    .header-text {
-        font-size: 21px;
-    }
+#output {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    overflow: auto;
+    white-space: pre;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255,255,255,.85);
+    overflow-wrap: normal;
+}
+
+.setting-label {
+    font-family: var(--font-second);
+    font-size: 14px;
+    color: var(--text-darker);
+    grid-column: span 2;
+}
+
+.setting-input {
+    width: 100%;
+    background: var(--shade);
+    border: 1px solid var(--tint);
+    border-radius: 6px;
+    color: white;
+    padding: 9px;
+    font-size: 14px;
+    grid-column: span 2;
 }
 </style>
 </head>
 
 <body>
+
 <main class="main">
 
     <div class="large-box">
         <div class="header-text">
-            <img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="24" height="24" alt="">
-            &nbsp;TVO Sidebar Generator
+            <img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="24" height="24">
+            &nbsp;Sidebar Updater
         </div>
 
-        <div class="small-box">
-            Configuration is imported automatically from <code>config.js</code>.
-            Generate the sidebar HTML using the current widget configuration.
-        </div>
+        <label class="setting-label" for="maxMatches">Maximum daily matches per category</label>
+        <input class="setting-input" id="maxMatches" type="number" min="1" max="10" value="4">
 
-        <div class="action-row">
-            <button id="generate" class="button-enter">Generate HTML</button>
-            <button id="copy" class="button-copy" disabled>Copy HTML</button>
-        </div>
+        <button id="generate" class="button-enter">
+            Generate HTML
+        </button>
+
+        <button id="copy" disabled class="button-copy">
+            Copy generated HTML
+        </button>
 
         <div id="status" class="status">Ready to generate.</div>
     </div>
 
     <div class="large-box">
         <div class="header-text">
-            <img src="https://assets-ds.chess.com/color-icons/binoculars.svg" width="24" height="24" alt="">
+            <img src="https://assets-ds.chess.com/color-icons/binoculars.svg" width="24" height="24">
             &nbsp;Preview
         </div>
 
-        <div id="preview" class="small-box">
-            Your generated sidebar will appear here.
+        <div id="preview" class="small-box preview-stage">
+            Your sidebar will appear here after loading.
         </div>
     </div>
 
     <div class="large-box">
         <div class="header-text">
-            <img src="https://assets-flair.chess.com/image/Chess/computer/flair.6f52a992.webp" width="24" height="24" alt="">
+            <img src="https://assets-flair.chess.com/image/Chess/computer/flair.6f52a992.webp" width="24" height="24">
             &nbsp;HTML
         </div>
 
@@ -252,124 +291,91 @@ import {
 (() => {
 "use strict";
 
-/* =========================================================
-   CONFIGURATION
-========================================================= */
+/* -------------------- CONSTANTS -------------------- */
 
 const API = "https://api.chess.com/pub";
 
-const MAX_DAILY_CARDS = 4;
-const MAX_ARENA_CARDS = 2;
-
-const CLUB = String(CLUB_SLUG || "the-vortex-order").toLowerCase();
-
-const OVERLAY_IMAGE =
+const OVERLAY_IMG =
     "https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Duo-Owl/phpqafk0i5lb5ou34ZUzBW.png";
 
 const DEFAULT_AVATAR =
     "https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif";
 
-const ARENA_HEADER_ICON =
+const DEFAULT_ARENA_IMAGE =
     "https://www.chess.com/bundles/web/images/color-icons/arena-club-multi.svg";
-
-const DAILY_HEADER_ICON =
-    "https://www.chess.com/bundles/web/images/color-icons/daily.svg";
-
-const ARENA_CURRENT_URL =
-    `https://www.chess.com/clubs/currentevents/${CLUB}?type=multi-club-arena`;
-
-const ARENA_UPCOMING_URL =
-    `https://www.chess.com/clubs/upcomingevents/${CLUB}?type=multi-club-arena`;
 
 const $ = id => document.getElementById(id);
 
 let generated = "";
 
-/* =========================================================
-   API
-========================================================= */
+/* -------------------- BUTTON STYLES -------------------- */
 
-function jsonp(url) {
-    return new Promise((resolve,reject) => {
-        const callback =
-            "chessApiCallback_" + Math.random().toString(36).slice(2);
+const greenBtnBg = `
+background: linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
+border: 0;
+border-radius: 5px;
+box-shadow: inset 0 .1rem 0 0 rgba(178,224,104,.4), inset 0 -.1rem 0 0 #45753C, 0 .1rem .2rem rgba(0,0,0,.14);
+`;
 
-        const script = document.createElement("script");
+const glassBtnBg = `
+background: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.05));
+border: 1px solid rgba(255,255,255,.15);
+border-radius: 5px;
+box-shadow: inset 0 .1rem 0 0 rgba(255,255,255,.08), 0 .1rem .2rem rgba(0,0,0,.14);
+`;
 
-        const timer = setTimeout(
-            () => finish(new Error("Chess.com API request timed out.")),
-            15000
-        );
+const btnText = `
+display: flex;
+position: relative;
+height: 34px;
+box-sizing: border-box;
+padding: 8px 10px;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+font-size: 14px;
+font-weight: 600;
+color: white;
+justify-content: center;
+text-align: center;
+overflow: hidden;
+cursor: pointer;
+touch-action: manipulation;
+white-space: nowrap;
+`;
 
-        function finish(error,data) {
-            clearTimeout(timer);
-
-            try {
-                delete window[callback];
-            } catch {
-                window[callback] = undefined;
-            }
-
-            script.remove();
-
-            error ? reject(error) : resolve(data);
-        }
-
-        window[callback] = data => finish(null,data);
-
-        script.onerror = () =>
-            finish(new Error("Chess.com API request failed."));
-
-        script.src =
-            url +
-            (url.includes("?") ? "&" : "?") +
-            "callback=" +
-            callback;
-
-        document.head.appendChild(script);
-    });
-}
-
-async function apiGet(url) {
-    try {
-        const response = await fetch(url,{
-            headers: {
-                "Accept": "application/json"
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                "Chess.com API returned HTTP " + response.status + "."
-            );
-        }
-
-        return await response.json();
-
-    } catch (error) {
-        try {
-            return await jsonp(url);
-        } catch {
-            throw new Error(
-                error.message ||
-                "Unable to reach the Chess.com API."
-            );
-        }
-    }
-}
-
-/* =========================================================
-   HELPERS
-========================================================= */
+/* -------------------- GENERAL HELPERS -------------------- */
 
 function esc(value) {
-    return String(value ?? "").replace(/[&<>"']/g,c => ({
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
     })[c]);
+}
+
+function safeUrl(value, fallback = "") {
+    try {
+        const url = new URL(String(value || ""));
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            return url.href;
+        }
+    } catch {}
+    return fallback;
+}
+
+function toTimestamp(value) {
+    if (value === null || value === undefined || value === "") {
+        return NaN;
+    }
+
+    if (typeof value === "number" || /^\d+$/.test(String(value))) {
+        const n = Number(value);
+        return n < 1e12 ? n * 1000 : n;
+    }
+
+    const parsed = Date.parse(value);
+    return Number.isFinite(parsed) ? parsed : NaN;
 }
 
 function clubSlugFromUrl(value) {
@@ -388,45 +394,108 @@ function clubSlugFromUrl(value) {
     }
 }
 
+function matchIdFromConfig(value) {
+    const raw = String(value ?? "").trim();
+
+    if (/^\d+$/.test(raw)) return raw;
+
+    try {
+        const url = new URL(raw);
+        const match = url.pathname.match(/\/club\/matches\/(?:live\/)?(\d+)/i);
+        return match ? match[1] : "";
+    } catch {
+        return "";
+    }
+}
+
 function formatDate(timestamp) {
-    if (!timestamp) return "TBC";
+    if (!Number.isFinite(timestamp)) return "Date TBC";
 
-    return new Date(Number(timestamp) * 1000)
-        .toLocaleDateString("en-AU",{
-            day: "numeric",
-            month: "short",
-            timeZone: "UTC"
-        })
-        .toUpperCase();
+    return new Date(timestamp).toLocaleDateString("en-AU", {
+        day: "numeric",
+        month: "short"
+    }).toUpperCase();
 }
 
-function dateColour(timestamp) {
-    if (!timestamp) return "#ddb040";
+/* -------------------- CHESS.COM API -------------------- */
 
-    const days =
-        (Number(timestamp) * 1000 - Date.now()) /
-        86400000;
+function jsonp(url) {
+    return new Promise((resolve, reject) => {
+        const callback =
+            "chessApiCallback_" + Math.random().toString(36).slice(2);
 
-    if (days <= 1) return "#fa412d";
-    if (days <= 3) return "#ddb040";
+        const script = document.createElement("script");
 
-    return "#81b64c";
+        const timer = setTimeout(
+            () => finish(new Error("Chess.com API request timed out.")),
+            15000
+        );
+
+        function finish(error, data) {
+            clearTimeout(timer);
+
+            try {
+                delete window[callback];
+            } catch {
+                window[callback] = undefined;
+            }
+
+            script.remove();
+
+            error ? reject(error) : resolve(data);
+        }
+
+        window[callback] = data => finish(null, data);
+
+        script.onerror = () =>
+            finish(new Error("Chess.com API request failed."));
+
+        script.src =
+            url + (url.includes("?") ? "&" : "?") +
+            "callback=" + callback;
+
+        document.head.appendChild(script);
+    });
 }
 
-function daysPerMove(settings = {}) {
+async function apiGet(url) {
+    try {
+        const response = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Chess.com API returned HTTP " + response.status + "."
+            );
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        try {
+            return await jsonp(url);
+        } catch {
+            throw new Error(
+                error.message || "Unable to reach the Chess.com API."
+            );
+        }
+    }
+}
+
+/* -------------------- MATCH HELPERS -------------------- */
+
+function daysPerMove(settings) {
     const raw = String(settings.time_control || "").trim();
-
     const fraction = raw.match(/(?:^|\/)(\d+)\s*$/);
 
     if (fraction) {
         const days = Number(fraction[1]) / 86400;
 
         if (Number.isFinite(days) && days > 0) {
-            return (
-                Number.isInteger(days)
-                    ? days
-                    : Number(days.toFixed(2))
-            ) + " d/m";
+            return (Number.isInteger(days)
+                ? days
+                : Number(days.toFixed(2))) + " d/m";
         }
     }
 
@@ -434,10 +503,10 @@ function daysPerMove(settings = {}) {
         return settings.time_control + " d/m";
     }
 
-    return settings.time_class || "TBC";
+    return settings.time_class || "Time control TBC";
 }
 
-function ratingRestriction(settings = {}) {
+function ratingRestriction(settings) {
     const min = Number(settings.min_rating || 0);
     const max = Number(settings.max_rating || 0);
 
@@ -448,7 +517,7 @@ function ratingRestriction(settings = {}) {
     return "U" + max;
 }
 
-function matchVariant(settings = {},match = {}) {
+function matchVariant(settings, match) {
     const rules = String(settings.rules || "").toLowerCase();
 
     if (rules.includes("960")) return "Chess960";
@@ -457,7 +526,11 @@ function matchVariant(settings = {},match = {}) {
         return "Custom Position";
     }
 
-    if (!rules || rules === "chess" || rules === "standard") {
+    if (
+        rules === "chess" ||
+        rules === "standard" ||
+        rules === ""
+    ) {
         return "Standard";
     }
 
@@ -467,560 +540,410 @@ function matchVariant(settings = {},match = {}) {
 function playerCount(team) {
     if (!team || !team.players) return 0;
 
-    if (Array.isArray(team.players)) {
-        return team.players.length;
+    const players = team.players;
+
+    if (Array.isArray(players)) return players.length;
+
+    if (typeof players === "object") {
+        return Object.keys(players).length;
     }
 
-    return Object.keys(team.players).length;
+    return Number(players) || 0;
 }
 
-function matchIdFromConfig(config) {
-    const value = String(config.id || "");
-    const match = value.match(/(\d+)(?:\/)?$/);
-
-    return match ? match[1] : "";
-}
-
-/* =========================================================
-   MATCH DATA
-========================================================= */
-
-async function loadMatch(config) {
-    const id = matchIdFromConfig(config);
-
-    if (!id) return null;
-
-    const match = await apiGet(`${API}/match/${id}`);
-
-    if (!match || !match.teams) {
-        throw new Error("Match " + id + " has no team information.");
-    }
-
-    const team1 = match.teams.team1;
-    const team2 = match.teams.team2;
+async function findTvoTeam(match, matchId) {
+    const team1 = match.teams?.team1;
+    const team2 = match.teams?.team2;
 
     if (!team1 || !team2) {
-        throw new Error("Match " + id + " does not expose both teams.");
+        throw new Error(
+            "Match " + matchId + " does not expose both teams."
+        );
     }
 
     const slug1 = clubSlugFromUrl(team1.url || team1["@id"]);
     const slug2 = clubSlugFromUrl(team2.url || team2["@id"]);
 
-    let ourTeam;
-    let opponent;
+    if (slug1 === CLUB_SLUG.toLowerCase()) {
+        return { own: team1, opponent: team2 };
+    }
 
-    if (slug1 === CLUB) {
-        ourTeam = team1;
-        opponent = team2;
+    if (slug2 === CLUB_SLUG.toLowerCase()) {
+        return { own: team2, opponent: team1 };
+    }
 
-    } else if (slug2 === CLUB) {
-        ourTeam = team2;
-        opponent = team1;
+    // Fallback: verify the match against the club's match listing.
 
-    } else {
+    const listing = await apiGet(
+        `${API}/club/${encodeURIComponent(CLUB_SLUG)}/matches`
+    );
+
+    const all = [
+        ...(listing.registered || []),
+        ...(listing.in_progress || []),
+        ...(listing.finished || [])
+    ];
+
+    const entry = all.find(item => {
+        const value = String(item["@id"] || item.url || "");
+        return value.endsWith("/" + matchId);
+    });
+
+    const opponentSlug = clubSlugFromUrl(entry?.opponent);
+
+    if (!opponentSlug) {
         throw new Error(
-            "The Vortex Order is not listed in match " + id + "."
+            "Could not verify that The Vortex Order is in match " +
+            matchId + "."
         );
     }
 
-    const opponentSlug =
-        clubSlugFromUrl(opponent.url || opponent["@id"]);
+    const profile = await apiGet(
+        `${API}/club/${encodeURIComponent(opponentSlug)}`
+    );
+
+    return {
+        own: null,
+        opponent: {
+            name: profile.name,
+            url: `https://www.chess.com/club/${opponentSlug}`,
+            icon: profile.icon
+        }
+    };
+}
+
+async function loadMatch(config) {
+    const id = matchIdFromConfig(config.id);
+
+    if (!id) {
+        throw new Error("Invalid match ID: " + config.id);
+    }
+
+    const match = await apiGet(`${API}/match/${id}`);
+
+    const { own, opponent } = await findTvoTeam(match, id);
+
+    const opponentSlug = clubSlugFromUrl(
+        opponent.url || opponent["@id"]
+    );
 
     let profile = null;
 
     if (opponentSlug) {
-        profile = await apiGet(`${API}/club/${opponentSlug}`);
+        profile = await apiGet(
+            `${API}/club/${encodeURIComponent(opponentSlug)}`
+        );
     }
 
     const settings = match.settings || {};
 
-    const currentPlayers = playerCount(ourTeam);
+    const startTime = toTimestamp(match.start_time || match.start_date);
 
-    const totalNeeded = Number(config.totalNeeded || 0);
+    if (!Number.isFinite(startTime)) {
+        throw new Error("Match " + id + " has no valid start date.");
+    }
 
-    const needed = totalNeeded
-        ? Math.max(0,totalNeeded - currentPlayers)
-        : 0;
+    const totalNeeded = Math.max(
+        0,
+        Number(config.totalNeeded) || 0
+    );
+
+    const currentPlayers = own ? playerCount(own) : 0;
 
     return {
         id,
-        name:
+        opponent:
             (profile && profile.name) ||
             opponent.name ||
             "Opposing club",
-
         avatar:
             (profile && profile.icon) ||
             opponent.icon ||
-            DEFAULT_AVATAR,
-
-        url:
-            match.url ||
-            `https://www.chess.com/club/matches/${id}`,
-
-        league: config.league || "League",
-
-        pace: daysPerMove(settings),
-
-        rating: ratingRestriction(settings),
-
-        variant: matchVariant(settings,match),
-
-        date: Number(match.start_time || match.start_date || 0),
-
+            "",
+        startTime,
         currentPlayers,
-
         totalNeeded,
-
-        needed
+        needed: Math.max(0, totalNeeded - currentPlayers),
+        league: config.league || "League",
+        stats: [
+            daysPerMove(settings),
+            ratingRestriction(settings),
+            matchVariant(settings, match)
+        ].join(" · ")
     };
 }
 
-async function loadMatchGroup(configs,label) {
-    const loaded = [];
+/* -------------------- ARENA HELPERS -------------------- */
 
-    for (const config of configs) {
-        if (!config || !config.id) continue;
+async function loadArena(config) {
+    return {
+        ...config,
+        id: String(config.id || ""),
+        startTime: toTimestamp(config.date)
+    };
+}
 
-        try {
-            const match = await loadMatch(config);
+/* -------------------- OVERLAY LINK -------------------- */
 
-            if (!match) continue;
+function overlayLink(href) {
+    return `<a href="${esc(href)}" target="_blank" rel="noopener" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;"><img src="${OVERLAY_IMG}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;" /></a>`;
+}
 
-            // Ignore matches that have already started.
-            if (match.date && match.date * 1000 <= Date.now()) {
-                continue;
-            }
+/* -------------------- ARENA CARD -------------------- */
 
-            loaded.push(match);
+function arenaCard(a, idx, now) {
+    const start = a.startTime;
+    const duration = (Number(a.time) || 24) * 3600000;
+    const end = start + duration;
 
-        } catch (error) {
-            console.warn(
-                label + " match could not be loaded:",
-                config,
-                error
-            );
-        }
+    if (!Number.isFinite(start) || !Number.isFinite(end)) {
+        return "";
     }
 
-    loaded.sort((a,b) => {
-        if (a.date !== b.date) return a.date - b.date;
-        return b.needed - a.needed;
-    });
-
-    return loaded.slice(0,MAX_DAILY_CARDS);
-}
-
-/* =========================================================
-   SHARED CARD STYLES
-========================================================= */
-
-const DAILY_CARD_STYLE =
-    "border:1px solid rgba(255,255,255,.2);" +
-    "background:rgba(0,0,0,.2);" +
-    "width:245px;" +
-    "box-sizing:border-box;" +
-    "height:62px;" +
-    "border-radius:10px;" +
-    "backdrop-filter:blur(10px);" +
-    "transition:.5s ease;" +
-    "padding:5px;" +
-    "display:grid;" +
-    "grid-template-columns:50px minmax(0,1fr);" +
-    "grid-template-rows:repeat(3,1fr);" +
-    "gap:5px;" +
-    "cursor:pointer;" +
-    "position:relative;";
-
-const ARENA_CARD_STYLE =
-    "position:relative;" +
-    "border:1px solid rgba(255,255,255,.2);" +
-    "background:rgba(0,0,0,.2);" +
-    "width:100%;" +
-    "box-sizing:border-box;" +
-    "height:62px;" +
-    "border-radius:10px;" +
-    "backdrop-filter:blur(10px);" +
-    "transition:.5s ease;" +
-    "padding:5px;" +
-    "display:grid;" +
-    "grid-template-columns:50px minmax(0,1fr);" +
-    "grid-template-rows:repeat(3,1fr);" +
-    "gap:5px;" +
-    "cursor:pointer;";
-
-/* =========================================================
-   DAILY MATCH CARD
-========================================================= */
-
-function dailyCard(match,type,index) {
-    const id = `${type}-CARD${index + 1}`;
-
-    const date = formatDate(match.date);
-    const dateColor = dateColour(match.date);
-
-    const needColor =
-        match.needed > 10
-            ? "#fa412d"
-            : "#ddb040";
-
-    const tooltip = match.totalNeeded
-        ? `${match.currentPlayers} of ${match.totalNeeded} players registered`
-        : "Player requirement unavailable";
-
-    const needsText = match.totalNeeded
-        ? `NEEDS ${match.needed}`
-        : "NEEDS --";
-
-    return `
-<div id="${id}" style="${DAILY_CARD_STYLE}">
-<div style="grid-column:1;grid-row:span 3;height:50px;width:50px;border-radius:10px;">
-<img src="${esc(match.avatar)}" style="border-radius:10px;" width="50" height="50" />
-</div>
-
-<div style="grid-row:span 3;display:flex;flex-direction:column;min-width:0;">
-<div style="font-size:14px;transition:.5s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Chess Sans;">
-${esc(match.name)}
-</div>
-
-<div style="font-size:12px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-${esc(match.pace)} &sdot; ${esc(match.rating)} &sdot; ${esc(match.variant)}
-</div>
-
-<div style="font-size:12px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-${esc(match.league)}
-</div>
-</div>
-
-<div style="position:absolute;right:5px;bottom:5px;font-size:10px;color:rgba(255,255,255,.85);font-family:Chess Sans;white-space:nowrap;">
-<span style="color:${dateColor};">${date}</span>
-&sdot;
-<span style="color:${needColor};" title="${esc(tooltip)}">${needsText}</span>
-</div>
-
-<a href="${esc(match.url)}">
-<img src="${OVERLAY_IMAGE}" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;" />
-</a>
-</div>`;
-}
-
-/* =========================================================
-   ARENA DATA
-========================================================= */
-
-function parseArenaDate(arena) {
-    if (!arena.date) return 0;
-
-    const value = String(arena.date).trim();
-
-    // Support ISO date/time strings.
-    const parsed = new Date(value).getTime();
-
-    if (!Number.isNaN(parsed)) return parsed;
-
-    return 0;
-}
-
-function arenaDurationMinutes(value) {
-    const text = String(value || "").toLowerCase();
-
-    const hours = text.match(/(\d+(?:\.\d+)?)\s*(?:h|hr|hrs|hour|hours)/);
-
-    if (hours) return Number(hours[1]) * 60;
-
-    const minutes = text.match(/(\d+(?:\.\d+)?)\s*(?:m|min|mins|minute|minutes)/);
-
-    if (minutes) return Number(minutes[1]);
-
-    return 0;
-}
-
-function arenaStatus(arena) {
-    const start = parseArenaDate(arena);
-
-    if (!start) return "UPCOMING";
-
-    const duration = arenaDurationMinutes(arena.time);
-
-    const end = duration
-        ? start + duration * 60000
-        : start;
-
-    if (Date.now() < start) return "UPCOMING";
-
-    if (duration && Date.now() < end) return "ONGOING";
-
-    return "FINISHED";
-}
-
-function arenaDateLabel(arena) {
-    if (!arena.date) return "Date TBC";
-
-    const date = parseArenaDate(arena);
-
-    if (!date) return String(arena.date);
-
-    return new Date(date).toLocaleDateString("en-AU",{
-        day: "numeric",
-        month: "short",
-        timeZone: "UTC"
-    }).toUpperCase();
-}
-
-function arenaUrl(arena) {
-    return arena.id
-        ? `https://www.chess.com/play/arena/${encodeURIComponent(arena.id)}`
-        : ARENA_UPCOMING_URL;
-}
-
-function arenaCard(arena,index) {
-    const status = arenaStatus(arena);
-
-    if (status === "FINISHED") return "";
+    const status =
+        now < start
+            ? "UPCOMING"
+            : now < end
+                ? "ONGOING"
+                : "FINISHED";
 
     const statusColor =
         status === "ONGOING"
-            ? "#fa412d"
+            ? "#FA412D"
             : "#81b64c";
 
-    const image =
-        arena.image ||
-        "https://images.chesscomfiles.com/chess-flair/chess/blitz.svg";
+    const stats =
+        `${esc(a.control || "3+2")} &sdot; ` +
+        `${esc(a.rated || "Rated")} &sdot; ` +
+        `${esc(a.time || 24)} hrs`;
 
-    const title = arena.name || "Chess.com Arena";
-
-    const details = [
-        arena.control || "",
-        arena.rated === false ? "Unrated" : "Rated",
-        arena.time || ""
-    ].filter(Boolean).join(" &sdot; ");
-
-    return `
-<div id="ARENA-CARD${index + 1}" style="${ARENA_CARD_STYLE}">
-<div style="grid-column:1;grid-row:span 3;height:50px;width:50px;border-radius:10px;">
-<img src="${esc(image)}" style="border-radius:10px;" width="50" height="50" />
+    return `<div id="ARENA-CARD${idx + 1}" style="position: relative; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 100%; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer;">
+<div style="grid-column: 1; grid-row: span 3; height: 50px; width: 50px; border-radius: 10px;"><img src="${esc(safeUrl(a.image, DEFAULT_ARENA_IMAGE))}" width="50" height="50" style="border-radius: 10px;" /></div>
+<div style="grid-row: span 3; display: flex; flex-direction: column; min-width: 0;">
+<div style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Chess Sans;">${esc(a.name)}</div>
+<div style="font-size: 12px; color: rgba(255,255,255,.5);">${esc(a.league || "Arena")}</div>
+<div style="font-size: 12px; color: rgba(255,255,255,.5);">${stats}</div>
 </div>
-
-<div style="grid-row:span 3;display:flex;flex-direction:column;min-width:0;">
-<div style="grid-column:2;grid-row:1;font-size:14px;transition:.5s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Chess Sans;">
-${esc(title)}
-</div>
-
-<div style="grid-column:2;grid-row:3;font-size:12px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-${esc(details)}
-</div>
-
-<div style="grid-column:2;grid-row:2;font-size:12px;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-${esc(arena.league || "")}
-</div>
-</div>
-
-<div style="position:absolute;right:5px;bottom:5px;font-size:10px;color:${statusColor};font-family:Chess Sans;">
-${status}
-</div>
-
-<a href="${esc(arenaUrl(arena))}">
-<img src="${OVERLAY_IMAGE}" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;" />
-</a>
+<div style="position: absolute; right: 5px; bottom: 5px; font-size: 10px; color: ${statusColor}; font-family: Chess Sans;">${status}</div>
+${overlayLink("https://www.chess.com/play/arena/" + encodeURIComponent(a.id))}
 </div>`;
 }
 
-/* =========================================================
-   ARENA SECTION
-========================================================= */
+/* -------------------- DAILY MATCH CARD -------------------- */
 
-function buildArenaSection(configs) {
-    const arenas = configs
-        .filter(arena => arena && arena.id)
-        .map(arena => ({
-            ...arena,
-            _start: parseArenaDate(arena)
-        }))
-        .filter(arena => arenaStatus(arena) !== "FINISHED")
-        .sort((a,b) => a._start - b._start)
-        .slice(0,MAX_ARENA_CARDS);
+function matchCard(m, prefix, idx) {
+    const date = formatDate(m.startTime);
 
-    const cards = arenas
-        .map((arena,index) => arenaCard(arena,index))
-        .join("");
-
-    // Preserve the two-card area even when fewer than two arenas exist.
-    const remaining = Math.max(0,MAX_ARENA_CARDS - arenas.length);
-
-    const emptyCards = Array.from(
-        { length: remaining },
-        (_,index) => `
-<div id="ARENA-CARD${arenas.length + index + 1}" style="${ARENA_CARD_STYLE}opacity:.25;">
-<div style="grid-column:1;grid-row:span 3;height:50px;width:50px;border-radius:10px;"></div>
-<div style="grid-row:span 3;display:flex;flex-direction:column;justify-content:center;">
-<div style="font-size:13px;color:rgba(255,255,255,.5);">No arena configured</div>
-</div>
-</div>`
-    ).join("");
-
-    return `
-<div id="ARENA" style="width:100%;height:173px;box-sizing:border-box;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;row-gap:5px;margin-bottom:10px;">
-
-<div id="ARENA-HR" style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:34px;align-items:center;display:flex;width:fit-content;">
-<img src="${ARENA_HEADER_ICON}" width="16" height="16" />
-<div style="font-family:Chess Sans;">&nbsp;Arena</div>
-</div>
-
-<div id="CURRENT-BTN" style="position:relative;cursor:pointer;width:100%;align-items:center;background:linear-gradient(#81b64c 0%,#5d9948 100%);border:0;border-radius:5px;box-shadow:inset 0 1px 0 rgba(178,224,104,.4),inset 0 -1px 0 #45753c,inset 0 2px 4px rgba(178,224,104,.5),inset 0 -2px 4px rgba(69,117,60,.5),0 1px 2px rgba(0,0,0,.14),0 2px 4px rgba(0,0,0,.1);color:#fff;font-size:14px;font-weight:600;justify-content:center;line-height:1.1428;overflow:hidden;padding:8px 10px;text-align:center;text-shadow:rgba(0,0,0,.2) 0 1px 0;height:34px;box-sizing:border-box;touch-action:manipulation;word-break:break-word;min-width:68px;">
-Current
-<a href="${ARENA_CURRENT_URL}">
-<img src="${OVERLAY_IMAGE}" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;" />
-</a>
-</div>
-
-<div id="UPCOMING-BTN" style="position:relative;cursor:pointer;width:100%;align-items:center;background:linear-gradient(to bottom,rgba(255,255,255,.1),rgba(255,255,255,.05));border:0;border-radius:5px;box-shadow:inset 0 .1rem 0 0 rgba(255,255,255,.08),0 .1rem .2rem 0 rgba(0,0,0,.14),0 .2rem .4rem 0 rgba(0,0,0,.1);color:#fff;font-size:14px;font-weight:600;justify-content:center;line-height:1.1428;overflow:hidden;padding:8px 10px;text-align:center;text-shadow:rgba(0,0,0,.2) 0 1px 0;height:34px;box-sizing:border-box;touch-action:manipulation;word-break:break-word;min-width:86px;">
-Upcoming
-<a href="${ARENA_UPCOMING_URL}">
-<img src="${OVERLAY_IMAGE}" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;" />
-</a>
-</div>
-
-<div id="ARENA-CARDS" style="width:100%;height:131px;display:flex;flex-direction:column;gap:5px;grid-column:span 3;">
-${cards}${emptyCards}
-</div>
-</div>`;
-}
-
-/* =========================================================
-   DAILY SECTION
-========================================================= */
-
-function buildDailyCards(matches,type) {
-    const cards = matches.map((match,index) =>
-        dailyCard(match,type,index)
+    const now = new Date();
+    const today = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
     );
 
-    while (cards.length < MAX_DAILY_CARDS) {
-        const index = cards.length + 1;
+    const days = Math.ceil(
+        (m.startTime - today.getTime()) / 86400000
+    );
 
-        cards.push(`
-<div id="${type}-CARD${index}" style="${DAILY_CARD_STYLE}opacity:.25;">
-<div style="grid-column:1;grid-row:span 3;height:50px;width:50px;border-radius:10px;"></div>
-<div style="grid-row:span 3;display:flex;flex-direction:column;justify-content:center;">
-<div style="font-size:13px;color:rgba(255,255,255,.5);">No match configured</div>
+    const dateColor =
+        days >= 5 ? "#81b64c" :
+        days >= 3 ? "#ddb040" :
+        "#FA412D";
+
+    const needColor =
+        m.needed === 0 ? "#81b64c" :
+        m.needed < 10 ? "#ddb040" :
+        "#FA412D";
+
+    return `<div id="${prefix}-CARD${idx + 1}" style="border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 245px; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer; position: relative;">
+<div style="grid-column: 1; grid-row: span 3; height: 50px; width: 50px; border-radius: 10px;"><img src="${esc(safeUrl(m.avatar, DEFAULT_AVATAR))}" style="border-radius: 10px;" width="50" height="50" /></div>
+<div style="grid-row: span 3; display: flex; flex-direction: column; min-width: 0;">
+<div style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Chess Sans;">${esc(m.opponent)}</div>
+<div style="font-size: 12px; color: rgba(255,255,255,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(m.stats)}</div>
+<div style="font-size: 12px; color: rgba(255,255,255,.5);">${esc(m.league)}</div>
 </div>
-</div>`);
-    }
-
-    return cards.join("");
+<div style="position: absolute; right: 5px; bottom: 5px; font-size: 10px; color: rgba(255,255,255,.85); font-family: Chess Sans;"><span style="color: ${dateColor};">${date}</span> &sdot; <span style="color: ${needColor};" title="${m.currentPlayers} of ${m.totalNeeded} players registered">NEEDS ${m.needed}</span></div>
+${overlayLink("https://www.chess.com/club/matches/" + encodeURIComponent(m.id))}
+</div>`;
 }
 
-function buildDailySection(leagueMatches,friendlyMatches) {
-    return `
-<div id="DAILY" style="width:100%;height:302px;box-sizing:border-box;gap:5px;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:5px;position:relative;">
+/* -------------------- COMPLETE SIDEBAR HTML -------------------- */
 
-<div id="DAILY-HR" style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:34px;align-items:center;display:flex;font-family:Chess Sans;width:fit-content;">
-<img src="${DAILY_HEADER_ICON}" width="16" height="16" />
-<div>&nbsp;Daily</div>
+function createFragment(
+    leagueMatches,
+    friendlyMatches,
+    arenas,
+    slug
+) {
+    const now = Date.now();
+
+    const maxDaily = Math.max(
+        1,
+        Math.min(10, Number($("maxMatches").value) || 4)
+    );
+
+    const dailyHeight =
+        39 + (maxDaily * 62) + ((maxDaily - 1) * 5);
+
+    const validArenas = arenas
+        .filter(a =>
+            a.id &&
+            a.name &&
+            Number.isFinite(a.startTime) &&
+            a.startTime + (Number(a.time) || 24) * 3600000 > now
+        )
+        .sort((a, b) => a.startTime - b.startTime)
+        .slice(0, 2);
+
+    const arenaCardsHtml = validArenas
+        .map((a, i) => arenaCard(a, i, now))
+        .join("\n");
+
+    const validLeague = leagueMatches
+        .filter(m => m && m.startTime > now)
+        .sort((a, b) =>
+            a.startTime - b.startTime ||
+            a.needed - b.needed
+        )
+        .slice(0, maxDaily);
+
+    const validFriendly = friendlyMatches
+        .filter(m => m && m.startTime > now)
+        .sort((a, b) =>
+            a.startTime - b.startTime ||
+            a.needed - b.needed
+        )
+        .slice(0, maxDaily);
+
+    const leagueCardsHtml = validLeague
+        .map((m, i) => matchCard(m, "LEAGUE", i))
+        .join("\n");
+
+    const friendlyCardsHtml = validFriendly
+        .map((m, i) => matchCard(m, "FRIENDLY", i))
+        .join("\n");
+
+    return `<div id="ARENA" style="width: 100%; height: 173px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; row-gap: 5px; margin-bottom: 10px;">
+<div id="ARENA-HR" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 34px; align-items: center; display: flex; width: fit-content;"><img src="https://www.chess.com/bundles/web/images/color-icons/arena-club-multi.svg" width="16" height="16" /><div style="font-family: Chess Sans;">&nbsp;Arena</div></div>
+<div id="CURRENT-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtnBg} ${btnText}">Current${overlayLink("https://www.chess.com/clubs/currentevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
+<div id="UPCOMING-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtnBg} ${btnText}">Upcoming${overlayLink("https://www.chess.com/clubs/upcomingevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
+<div id="ARENA-CARDS" style="width: 100%; height: 131px; display: flex; flex-direction: column; gap: 5px; grid-column: span 3;">${arenaCardsHtml ? "\n" + arenaCardsHtml + "\n" : ""}</div>
 </div>
-
-<!-- MATCH SELECTOR -->
-
-<div style="grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;">
-
-<details name="daily-matches" open="" style="min-width:0;">
-
-<summary style="list-style:none;position:relative;cursor:pointer;width:100%;align-items:center;background:linear-gradient(#81b64c 0%,#5d9948 100%);border:0;border-radius:5px;box-shadow:inset 0 1px 0 rgba(178,224,104,.4),inset 0 -1px 0 #45753c,inset 0 2px 4px rgba(178,224,104,.5),inset 0 -2px 4px rgba(69,117,60,.5),0 1px 2px rgba(0,0,0,.14),0 2px 4px rgba(0,0,0,.1);color:#fff;font-size:14px;font-weight:600;justify-content:center;line-height:1.1428;overflow:hidden;padding:8px 10px;text-align:center;text-shadow:rgba(0,0,0,.2) 0 1px 0;height:34px;box-sizing:border-box;">
-League
-</summary>
-
-<div id="LEAGUE-CARDS" style="position:absolute;top:39px;left:0;width:245px;display:flex;flex-direction:column;gap:5px;">
-${buildDailyCards(leagueMatches,"LEAGUE")}
-</div>
-
+<div id="DAILY" style="width: 100%; height: ${dailyHeight}px; box-sizing: border-box; gap: 5px; display: grid; grid-template-columns: repeat(3,1fr); margin-bottom: 5px; position: relative;">
+<div id="DAILY-HR" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 34px; align-items: center; display: flex; font-family: Chess Sans; width: fit-content;"><img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="16" height="16" /><div>&nbsp;Daily</div></div>
+<div style="grid-column: span 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; min-width: 0;">
+<details name="daily-matches" open style="min-width: 0;">
+<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtnBg} ${btnText}">League</summary>
+<div id="LEAGUE-CARDS" style="position: absolute; top: 39px; left: 0; width: 245px; display: flex; flex-direction: column; gap: 5px;">${leagueCardsHtml ? leagueCardsHtml + "\n" : ""}</div>
 </details>
-
-<details name="daily-matches" style="min-width:0;">
-
-<summary style="list-style:none;position:relative;cursor:pointer;width:100%;align-items:center;background:linear-gradient(to bottom,rgba(255,255,255,.1),rgba(255,255,255,.05));border:0;border-radius:5px;box-shadow:inset 0 .1rem 0 0 rgba(255,255,255,.08),0 .1rem .2rem 0 rgba(0,0,0,.14),0 .2rem .4rem 0 rgba(0,0,0,.1);color:#fff;font-size:14px;font-weight:600;justify-content:center;line-height:1.1428;overflow:hidden;padding:8px 10px;text-align:center;text-shadow:rgba(0,0,0,.2) 0 1px 0;height:34px;box-sizing:border-box;">
-Friendly
-</summary>
-
-<div id="FRIENDLY-CARDS" style="position:absolute;top:39px;left:0;width:245px;display:flex;flex-direction:column;gap:5px;">
-${buildDailyCards(friendlyMatches,"FRIENDLY")}
-</div>
-
+<details name="daily-matches" style="min-width: 0;">
+<summary style="list-style: none; position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtnBg} ${btnText}">Friendly</summary>
+<div id="FRIENDLY-CARDS" style="position: absolute; top: 39px; left: 0; width: 245px; display: flex; flex-direction: column; gap: 5px;">${friendlyCardsHtml ? friendlyCardsHtml + "\n" : ""}</div>
 </details>
 </div>
 </div>`;
 }
 
-/* =========================================================
-   FINAL HTML
-========================================================= */
+/* -------------------- FETCH CONFIGURATION -------------------- */
 
-function buildHtml(leagueMatches,friendlyMatches) {
-    return `
-${buildArenaSection(ARENA_CONFIG)}
+async function loadConfiguredMatches(configs, category) {
+    const results = await Promise.allSettled(
+        configs
+            .filter(config => config && config.id)
+            .map(config => loadMatch(config))
+    );
 
-${buildDailySection(leagueMatches,friendlyMatches)}
-`.trim();
+    const matches = [];
+    const errors = [];
+
+    results.forEach((result, index) => {
+        if (result.status === "fulfilled") {
+            matches.push(result.value);
+        } else {
+            const config = configs.filter(c => c && c.id)[index];
+            errors.push(
+                `${category} ${config?.id || ""}: ${result.reason?.message || "Failed"}`
+            );
+        }
+    });
+
+    return { matches, errors };
 }
 
-/* =========================================================
-   GENERATE
-========================================================= */
+async function loadConfiguredArenas(configs) {
+    return Promise.all(
+        configs
+            .filter(config => config && config.id && config.name)
+            .map(loadArena)
+    );
+}
 
-$("generate").addEventListener("click",async () => {
+/* -------------------- GENERATE -------------------- */
+
+$("generate").addEventListener("click", async () => {
     const button = $("generate");
-    const copyButton = $("copy");
+    const copy = $("copy");
     const status = $("status");
 
     button.disabled = true;
-    copyButton.disabled = true;
-    button.textContent = "Fetching…";
+    copy.disabled = true;
 
+    button.textContent = "Fetching…";
     status.className = "status";
-    status.textContent = "Fetching league matches…";
+    status.textContent = "Fetching configured matches and arenas…";
+
+    generated = "";
 
     try {
-        if (
-            !Array.isArray(MATCH_CONFIG) ||
-            !Array.isArray(FRIENDLY_MATCH_CONFIG) ||
-            !Array.isArray(ARENA_CONFIG)
-        ) {
-            throw new Error("A configuration export is not a valid array.");
-        }
+        const [
+            leagueResult,
+            friendlyResult,
+            arenas
+        ] = await Promise.all([
+            loadConfiguredMatches(MATCH_CONFIG || [], "League"),
+            loadConfiguredMatches(FRIENDLY_MATCH_CONFIG || [], "Friendly"),
+            loadConfiguredArenas(ARENA_CONFIG || [])
+        ]);
 
-        const leagueMatches = await loadMatchGroup(
-            MATCH_CONFIG,
-            "League"
-        );
+        const leagueMatches = leagueResult.matches;
+        const friendlyMatches = friendlyResult.matches;
 
-        status.textContent =
-            "League matches loaded. Fetching friendly matches…";
-
-        const friendlyMatches = await loadMatchGroup(
-            FRIENDLY_MATCH_CONFIG,
-            "Friendly"
-        );
-
-        status.textContent = "Generating sidebar HTML…";
-
-        generated = buildHtml(
+        generated = createFragment(
             leagueMatches,
-            friendlyMatches
+            friendlyMatches,
+            arenas,
+            CLUB_SLUG
         );
 
+        // Display the generated source as text.
         $("output").textContent = generated;
+
+        // Render the exact same generated HTML.
         $("preview").innerHTML = generated;
 
-        copyButton.disabled = false;
+        copy.disabled = false;
 
-        status.className = "status ok";
-        status.textContent = "Sidebar HTML generated successfully.";
+        const errors = [
+            ...leagueResult.errors,
+            ...friendlyResult.errors
+        ];
+
+        if (errors.length) {
+            status.className = "status error";
+            status.textContent =
+                `Generated with ${errors.length} fetch error(s): ` +
+                errors.join(" | ");
+        } else {
+            status.className = "status ok";
+            status.textContent =
+                `Successfully generated. ${leagueMatches.length} league matches, ` +
+                `${friendlyMatches.length} friendly matches and ${arenas.length} arenas fetched.`;
+        }
 
     } catch (error) {
-        console.error(error);
-
         status.className = "status error";
         status.textContent =
-            error.message || "Something went wrong.";
+            error.message || "Something went wrong while generating the sidebar.";
 
     } finally {
         button.disabled = false;
@@ -1028,18 +951,17 @@ $("generate").addEventListener("click",async () => {
     }
 });
 
-/* =========================================================
-   COPY
-========================================================= */
+/* -------------------- COPY -------------------- */
 
-$("copy").addEventListener("click",async () => {
+$("copy").addEventListener("click", async () => {
     if (!generated) return;
 
     try {
         await navigator.clipboard.writeText(generated);
 
         $("status").className = "status ok";
-        $("status").textContent = "Sidebar HTML copied to clipboard.";
+        $("status").textContent =
+            "Generated HTML copied to clipboard.";
 
     } catch {
         $("status").className = "status error";
@@ -1050,5 +972,6 @@ $("copy").addEventListener("click",async () => {
 
 })();
 </script>
+
 </body>
 </html>
