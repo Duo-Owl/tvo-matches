@@ -11,203 +11,203 @@
 
 <style>
 @font-face {
-font-family: 'Chess Sans';
-src: url('https://www.chess.com/bundles/web/fonts/chess-sans/chess-sans-800.9f4a2f62.woff2') format('woff2');
-font-weight: 700;
+    font-family: 'Chess Sans';
+    src: url('https://www.chess.com/bundles/web/fonts/chess-sans/chess-sans-800.9f4a2f62.woff2') format('woff2');
+    font-weight: 700;
 }
 
 :root {
---gradient-blue: linear-gradient(135deg, #0a0f2c, #0d1b4b, #1a2f6f);
---gradient-glass: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.05));
---gradient-glass-light: linear-gradient(to bottom, rgba(255,255,255,.14), rgba(255,255,255,.05));
---gradient-green: linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
---gradient-green-light: linear-gradient(180deg, color-mix(in srgb, #B2E068, transparent 50%) 0%, transparent 100%), linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
---gold: #ddb040;
---green: #81b64c;
---red: #FA412D;
---blue: #4DC3EA;
---shade: rgba(0,0,0,.2);
---tint: rgba(255,255,255,.2);
---text-white: #fff;
---text-darker: rgba(255,255,255,.5);
---font-main: 'Chess Sans', system-ui, sans-serif;
---font-second: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
+    --gradient-blue: linear-gradient(135deg, #0a0f2c, #0d1b4b, #1a2f6f);
+    --gradient-glass: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.05));
+    --gradient-glass-light: linear-gradient(to bottom, rgba(255,255,255,.14), rgba(255,255,255,.05));
+    --gradient-green: linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
+    --gradient-green-light: linear-gradient(180deg, color-mix(in srgb, #B2E068, transparent 50%) 0%, transparent 100%), linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
+    --gold: #ddb040;
+    --green: #81b64c;
+    --red: #FA412D;
+    --blue: #4DC3EA;
+    --shade: rgba(0,0,0,.2);
+    --tint: rgba(255,255,255,.2);
+    --text-white: #fff;
+    --text-darker: rgba(255,255,255,.5);
+    --font-main: 'Chess Sans', system-ui, sans-serif;
+    --font-second: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Helvetica, Arial, sans-serif;
 }
 
 * {
-box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html, body {
-margin: 0;
-background: var(--gradient-blue);
-background-color: transparent;
-color: var(--text-white);
-color-scheme: light dark;
+    margin: 0;
+    background: var(--gradient-blue);
+    background-color: transparent;
+    color: var(--text-white);
+    color-scheme: light dark;
 }
 
 body {
-font-family: var(--font-main);
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-overflow-x: hidden;
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
 }
 
 a {
-text-decoration: none;
-color: var(--gold);
+    text-decoration: none;
+    color: var(--gold);
 }
 
 a:hover {
-filter: brightness(125%);
+    filter: brightness(125%);
 }
 
 hr {
-border: 0;
-height: 1px;
-background: rgba(255,255,255,.1);
-margin: 15px 0;
+    border: 0;
+    height: 1px;
+    background: rgba(255,255,255,.1);
+    margin: 15px 0;
 }
 
 ::-webkit-scrollbar {
-width: 6px;
+    width: 6px;
 }
 
 ::-webkit-scrollbar-thumb {
-background: var(--gold);
-border-radius: 10px;
+    background: var(--gold);
+    border-radius: 10px;
 }
 
 .main {
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 10px;
-width: 100%;
-flex: 1;
-background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    flex: 1;
+    background: transparent;
 }
 
 .large-box {
-padding: 20px;
-width: 100%;
-max-width: 750px;
-background: var(--shade);
-border: 1px solid var(--tint);
-border-radius: 8px;
-display: grid;
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 12px;
-margin-top: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 750px;
+    background: var(--shade);
+    border: 1px solid var(--tint);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
 }
 
 .header-text {
-font-family: var(--font-main);
-font-weight: 700;
-font-size: 24px;
-margin-bottom: 6px;
-display: flex;
-align-items: center;
-height: 24px;
-grid-column: span 2;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    height: 24px;
+    grid-column: span 2;
 }
 
 .small-box {
-background: var(--shade);
-border: 1px solid var(--tint);
-border-radius: 8px;
-padding: 10px;
-font-family: var(--font-second);
-font-size: 15px;
-color: var(--text-darker);
-display: grid;
-justify-content: space-between;
-align-items: center;
-grid-column: span 2;
+    background: var(--shade);
+    border: 1px solid var(--tint);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: var(--font-second);
+    font-size: 15px;
+    color: var(--text-darker);
+    display: grid;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: span 2;
 }
 
 .button-enter {
-background: var(--gradient-green);
-font-family: var(--font-main);
-border-radius: .5rem;
-padding: 10px;
-align-items: center;
-justify-content: center;
-display: flex;
-cursor: pointer;
-color: white;
-box-shadow: inset 0 .1rem 0 0 color-mix(in srgb, #B2E068, transparent 60%), inset 0 -.1rem 0 0 #45753C, inset 0 .2rem .4rem 0 color-mix(in srgb, #B2E068, transparent 50%), inset 0 -.2rem .4rem 0 color-mix(in srgb, #45753C, transparent 50%), 0 .1rem .2rem 0 rgba(0,0,0,.14), 0 .2rem .4rem 0 rgba(0,0,0,.1);
-width: 100%;
-border: 0;
-font-size: 15px;
-text-shadow: 0 .1rem 0 rgba(0,0,0,.2);
+    background: var(--gradient-green);
+    font-family: var(--font-main);
+    border-radius: .5rem;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    cursor: pointer;
+    color: white;
+    box-shadow: inset 0 .1rem 0 0 color-mix(in srgb, #B2E068, transparent 60%), inset 0 -.1rem 0 0 #45753C, inset 0 .2rem .4rem 0 color-mix(in srgb, #B2E068, transparent 50%), inset 0 -.2rem .4rem 0 color-mix(in srgb, #45753C, transparent 50%), 0 .1rem .2rem 0 rgba(0,0,0,.14), 0 .2rem .4rem 0 rgba(0,0,0,.1);
+    width: 100%;
+    border: 0;
+    font-size: 15px;
+    text-shadow: 0 .1rem 0 rgba(0,0,0,.2);
 }
 
 .button-enter:hover {
-background: var(--gradient-green-light);
+    background: var(--gradient-green-light);
 }
 
 .button-enter:disabled,
 .button-copy:disabled {
-opacity: .45;
-cursor: not-allowed;
+    opacity: .45;
+    cursor: not-allowed;
 }
 
 .button-copy {
-cursor: pointer;
-width: 100%;
-align-items: center;
-justify-content: center;
-display: flex;
-background: var(--gradient-glass);
-border: 0;
-border-radius: .5rem;
-box-shadow: inset 0 .1rem 0 0 rgba(255,255,255,.08), 0 .1rem .2rem 0 rgba(0,0,0,.14), 0 .2rem .4rem 0 rgba(0,0,0,.1);
-color: white;
-font-size: 15px;
-overflow: hidden;
-padding: 10px;
-text-align: center;
-text-shadow: 0 .1rem 0 rgba(0,0,0,.2);
-font-family: var(--font-main);
+    cursor: pointer;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background: var(--gradient-glass);
+    border: 0;
+    border-radius: .5rem;
+    box-shadow: inset 0 .1rem 0 0 rgba(255,255,255,.08), 0 .1rem .2rem 0 rgba(0,0,0,.14), 0 .2rem .4rem 0 rgba(0,0,0,.1);
+    color: white;
+    font-size: 15px;
+    overflow: hidden;
+    padding: 10px;
+    text-align: center;
+    text-shadow: 0 .1rem 0 rgba(0,0,0,.2);
+    font-family: var(--font-main);
 }
 
 .button-copy:hover {
-filter: brightness(1.2);
+    filter: brightness(1.2);
 }
 
 .status {
-font-family: var(--font-second);
-font-size: 14px;
-color: var(--text-darker);
-grid-column: span 2;
+    font-family: var(--font-second);
+    font-size: 14px;
+    color: var(--text-darker);
+    grid-column: span 2;
 }
 
 .status.ok {
-color: var(--green);
+    color: var(--green);
 }
 
 .status.error {
-color: var(--red);
+    color: var(--red);
 }
 
 .setting-label {
-font-family: var(--font-second);
-font-size: 14px;
-color: var(--text-darker);
-grid-column: span 2;
+    font-family: var(--font-second);
+    font-size: 14px;
+    color: var(--text-darker);
+    grid-column: span 2;
 }
 
 .setting-input {
-width: 100%;
-background: var(--shade);
-border: 1px solid var(--tint);
-border-radius: 6px;
-color: white;
-padding: 9px;
-font-size: 14px;
-grid-column: span 2;
+    width: 100%;
+    background: var(--shade);
+    border: 1px solid var(--tint);
+    border-radius: 6px;
+    color: white;
+    padding: 9px;
+    font-size: 14px;
+    grid-column: span 2;
 }
 </style>
 </head>
@@ -216,52 +216,52 @@ grid-column: span 2;
 
 <main class="main">
 
-<div class="large-box">
-<div class="header-text">
-<img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="24" height="24">
-&nbsp;Sidebar Updater
-</div>
+    <div class="large-box">
+        <div class="header-text">
+            <img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="24" height="24">
+            &nbsp;Sidebar Updater
+        </div>
 
-<button id="generate" class="button-enter">
-Generate HTML
-</button>
+        <button id="generate" class="button-enter">
+            Generate HTML
+        </button>
 
-<button id="copy" disabled class="button-copy">
-Copy generated HTML
-</button>
+        <button id="copy" disabled class="button-copy">
+            Copy generated HTML
+        </button>
 
-<div id="status" class="status">Ready to generate.</div>
-</div>
+        <div id="status" class="status">Ready to generate.</div>
+    </div>
 
-<div class="large-box">
-<div class="header-text">
-<img src="https://assets-ds.chess.com/color-icons/binoculars.svg" width="24" height="24">
-&nbsp;Preview
-</div>
+    <div class="large-box">
+        <div class="header-text">
+            <img src="https://assets-ds.chess.com/color-icons/binoculars.svg" width="24" height="24">
+            &nbsp;Preview
+        </div>
 
-<div id="preview" class="small-box" style="color: #fff;">
-Your sidebar will appear here.
-</div>
-</div>
+        <div id="preview" class="small-box" style="color: #fff;">
+            Your sidebar will appear here.
+        </div>
+    </div>
 
-<div class="large-box">
-<div class="header-text">
-<img src="https://assets-flair.chess.com/image/Chess/computer/flair.6f52a992.webp" width="24" height="24">
-&nbsp;HTML
-</div>
+    <div class="large-box">
+        <div class="header-text">
+            <img src="https://assets-flair.chess.com/image/Chess/computer/flair.6f52a992.webp" width="24" height="24">
+            &nbsp;HTML
+        </div>
 
-<div id="output" class="small-box">
-Your generated HTML will appear here.
-</div>
-</div>
+        <div id="output" class="small-box">
+            Your generated HTML will appear here.
+        </div>
+    </div>
 
 </main>
 
 <script type="module">
 import {
-MATCH_CONFIG,
-FRIENDLY_MATCH_CONFIG,
-ARENA_CONFIG,
+    MATCH_CONFIG,
+    FRIENDLY_MATCH_CONFIG,
+    ARENA_CONFIG,
 } from "./config.js";
 
 (() => {
@@ -274,13 +274,13 @@ const CLUB_SLUG = "the-vortex-order"
 const API = "https://api.chess.com/pub";
 
 const OVERLAY_IMG =
-"https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Duo-Owl/phpqafk0i5lb5ou34ZUzBW.png";
+    "https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Duo-Owl/phpqafk0i5lb5ou34ZUzBW.png";
 
 const DEFAULT_AVATAR =
-"https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif";
+    "https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif";
 
 const DEFAULT_ARENA_IMAGE =
-"https://www.chess.com/bundles/web/images/color-icons/arena-club-multi.svg";
+    "https://www.chess.com/bundles/web/images/color-icons/arena-club-multi.svg";
 
 const $ = id => document.getElementById(id);
 
@@ -298,384 +298,384 @@ position: relative; cursor: pointer; width: 100%; align-items: center; backgroun
 /* -------------------- GENERAL HELPERS -------------------- */
 
 function esc(value) {
-return String(value ?? "").replace(/[&<>"']/g, c => ({
-"&": "&amp;",
-"<": "&lt;",
-">": "&gt;",
-'"': "&quot;",
-"'": "&#39;"
-})[c]);
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
 }
 
 function safeUrl(value, fallback = "") {
-try {
-const url = new URL(String(value || ""));
-if (url.protocol === "https:" || url.protocol === "http:") {
-return url.href;
-}
-} catch {}
-return fallback;
+    try {
+        const url = new URL(String(value || ""));
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            return url.href;
+        }
+    } catch {}
+    return fallback;
 }
 
 function toTimestamp(value) {
-if (value === null || value === undefined || value === "") {
-return NaN;
-}
+    if (value === null || value === undefined || value === "") {
+        return NaN;
+    }
 
-if (typeof value === "number" || /^\d+$/.test(String(value))) {
-const n = Number(value);
-return n < 1e12 ? n * 1000 : n;
-}
+    if (typeof value === "number" || /^\d+$/.test(String(value))) {
+        const n = Number(value);
+        return n < 1e12 ? n * 1000 : n;
+    }
 
-const parsed = Date.parse(value);
-return Number.isFinite(parsed) ? parsed : NaN;
+    const parsed = Date.parse(value);
+    return Number.isFinite(parsed) ? parsed : NaN;
 }
 
 function clubSlugFromUrl(value) {
-if (!value) return "";
+    if (!value) return "";
 
-try {
-const url = new URL(value);
-const match = url.pathname.match(/\/club\/([^/]+)/i);
+    try {
+        const url = new URL(value);
+        const match = url.pathname.match(/\/club\/([^/]+)/i);
 
-return match
-? decodeURIComponent(match[1]).toLowerCase()
-: "";
+        return match
+            ? decodeURIComponent(match[1]).toLowerCase()
+            : "";
 
-} catch {
-return "";
-}
+    } catch {
+        return "";
+    }
 }
 
 function matchIdFromConfig(value) {
-const raw = String(value ?? "").trim();
+    const raw = String(value ?? "").trim();
 
-if (/^\d+$/.test(raw)) return raw;
+    if (/^\d+$/.test(raw)) return raw;
 
-try {
-const url = new URL(raw);
-const match = url.pathname.match(/\/club\/matches\/(?:live\/)?(\d+)/i);
-return match ? match[1] : "";
-} catch {
-return "";
-}
+    try {
+        const url = new URL(raw);
+        const match = url.pathname.match(/\/club\/matches\/(?:live\/)?(\d+)/i);
+        return match ? match[1] : "";
+    } catch {
+        return "";
+    }
 }
 
 function formatDate(timestamp) {
-if (!Number.isFinite(timestamp)) return "Date TBC";
+    if (!Number.isFinite(timestamp)) return "Date TBC";
 
-const date = new Date(timestamp);
+    const date = new Date(timestamp);
 
-const month = date.toLocaleString("en-AU", {
-month: "short"
-});
+    const month = date.toLocaleString("en-AU", {
+        month: "short"
+    });
 
-const day = date.getDate();
+    const day = date.getDate();
 
-return `${month} ${day}`.toUpperCase();
+    return `${month} ${day}`.toUpperCase();
 }
 
 /* -------------------- CHESS.COM API -------------------- */
 
 function jsonp(url) {
-return new Promise((resolve, reject) => {
-const callback =
-"chessApiCallback_" + Math.random().toString(36).slice(2);
+    return new Promise((resolve, reject) => {
+        const callback =
+            "chessApiCallback_" + Math.random().toString(36).slice(2);
 
-const script = document.createElement("script");
+        const script = document.createElement("script");
 
-const timer = setTimeout(
-() => finish(new Error("Chess.com API request timed out.")),
-15000
-);
+        const timer = setTimeout(
+            () => finish(new Error("Chess.com API request timed out.")),
+            15000
+        );
 
-function finish(error, data) {
-clearTimeout(timer);
+        function finish(error, data) {
+            clearTimeout(timer);
 
-try {
-delete window[callback];
-} catch {
-window[callback] = undefined;
-}
+            try {
+                delete window[callback];
+            } catch {
+                window[callback] = undefined;
+            }
 
-script.remove();
+            script.remove();
 
-error ? reject(error) : resolve(data);
-}
+            error ? reject(error) : resolve(data);
+        }
 
-window[callback] = data => finish(null, data);
+        window[callback] = data => finish(null, data);
 
-script.onerror = () =>
-finish(new Error("Chess.com API request failed."));
+        script.onerror = () =>
+            finish(new Error("Chess.com API request failed."));
 
-script.src =
-url + (url.includes("?") ? "&" : "?") +
-"callback=" + callback;
+        script.src =
+            url + (url.includes("?") ? "&" : "?") +
+            "callback=" + callback;
 
-document.head.appendChild(script);
-});
+        document.head.appendChild(script);
+    });
 }
 
 async function apiGet(url) {
-try {
-const response = await fetch(url, {
-headers: { "Accept": "application/json" }
-});
+    try {
+        const response = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
 
-if (!response.ok) {
-throw new Error(
-"Chess.com API returned HTTP " + response.status + "."
-);
-}
+        if (!response.ok) {
+            throw new Error(
+                "Chess.com API returned HTTP " + response.status + "."
+            );
+        }
 
-return await response.json();
+        return await response.json();
 
-} catch (error) {
-try {
-return await jsonp(url);
-} catch {
-throw new Error(
-error.message || "Unable to reach the Chess.com API."
-);
-}
-}
+    } catch (error) {
+        try {
+            return await jsonp(url);
+        } catch {
+            throw new Error(
+                error.message || "Unable to reach the Chess.com API."
+            );
+        }
+    }
 }
 
 /* -------------------- MATCH HELPERS -------------------- */
 
 function daysPerMove(settings) {
-const raw = String(settings.time_control || "").trim();
-const fraction = raw.match(/(?:^|\/)(\d+)\s*$/);
+    const raw = String(settings.time_control || "").trim();
+    const fraction = raw.match(/(?:^|\/)(\d+)\s*$/);
 
-if (fraction) {
-const days = Number(fraction[1]) / 86400;
+    if (fraction) {
+        const days = Number(fraction[1]) / 86400;
 
-if (Number.isFinite(days) && days > 0) {
-return (Number.isInteger(days)
-? days
-: Number(days.toFixed(2))) + " d/m";
-}
-}
+        if (Number.isFinite(days) && days > 0) {
+            return (Number.isInteger(days)
+                ? days
+                : Number(days.toFixed(2))) + " d/m";
+        }
+    }
 
-if (settings.time_class === "daily" && settings.time_control) {
-return settings.time_control + " d/m";
-}
+    if (settings.time_class === "daily" && settings.time_control) {
+        return settings.time_control + " d/m";
+    }
 
-return settings.time_class || "Time control TBC";
+    return settings.time_class || "Time control TBC";
 }
 
 function ratingRestriction(settings) {
-const min = Number(settings.min_rating || 0);
-const max = Number(settings.max_rating || 0);
+    const min = Number(settings.min_rating || 0);
+    const max = Number(settings.max_rating || 0);
 
-if (!min && !max) return "Open";
-if (min && max) return min + "–" + max;
-if (min) return min + "+";
+    if (!min && !max) return "Open";
+    if (min && max) return min + "–" + max;
+    if (min) return min + "+";
 
-return "U" + max;
+    return "U" + max;
 }
 
 function matchVariant(settings, match) {
-const rules = String(settings.rules || "").toLowerCase();
+    const rules = String(settings.rules || "").toLowerCase();
 
-if (rules.includes("960")) return "Chess960";
+    if (rules.includes("960")) return "Chess960";
 
-if (settings.initial_setup || match.initial_setup) {
-return "Custom Position";
-}
+    if (settings.initial_setup || match.initial_setup) {
+        return "Custom Position";
+    }
 
-if (
-rules === "chess" ||
-rules === "standard" ||
-rules === ""
-) {
-return "Standard";
-}
+    if (
+        rules === "chess" ||
+        rules === "standard" ||
+        rules === ""
+    ) {
+        return "Standard";
+    }
 
-return rules.charAt(0).toUpperCase() + rules.slice(1);
+    return rules.charAt(0).toUpperCase() + rules.slice(1);
 }
 
 function playerCount(team) {
-if (!team || !team.players) return 0;
+    if (!team || !team.players) return 0;
 
-const players = team.players;
+    const players = team.players;
 
-if (Array.isArray(players)) return players.length;
+    if (Array.isArray(players)) return players.length;
 
-if (typeof players === "object") {
-return Object.keys(players).length;
-}
+    if (typeof players === "object") {
+        return Object.keys(players).length;
+    }
 
-return Number(players) || 0;
+    return Number(players) || 0;
 }
 
 async function findTvoTeam(match, matchId) {
-const team1 = match.teams?.team1;
-const team2 = match.teams?.team2;
+    const team1 = match.teams?.team1;
+    const team2 = match.teams?.team2;
 
-if (!team1 || !team2) {
-throw new Error(
-"Match " + matchId + " does not expose both teams."
-);
-}
+    if (!team1 || !team2) {
+        throw new Error(
+            "Match " + matchId + " does not expose both teams."
+        );
+    }
 
-const slug1 = clubSlugFromUrl(team1.url || team1["@id"]);
-const slug2 = clubSlugFromUrl(team2.url || team2["@id"]);
+    const slug1 = clubSlugFromUrl(team1.url || team1["@id"]);
+    const slug2 = clubSlugFromUrl(team2.url || team2["@id"]);
 
-if (slug1 === CLUB_SLUG.toLowerCase()) {
-return { own: team1, opponent: team2 };
-}
+    if (slug1 === CLUB_SLUG.toLowerCase()) {
+        return { own: team1, opponent: team2 };
+    }
 
-if (slug2 === CLUB_SLUG.toLowerCase()) {
-return { own: team2, opponent: team1 };
-}
+    if (slug2 === CLUB_SLUG.toLowerCase()) {
+        return { own: team2, opponent: team1 };
+    }
 
-// Fallback: verify the match against the club's match listing.
+    // Fallback: verify the match against the club's match listing.
 
-const listing = await apiGet(
-`${API}/club/${encodeURIComponent(CLUB_SLUG)}/matches`
-);
+    const listing = await apiGet(
+        `${API}/club/${encodeURIComponent(CLUB_SLUG)}/matches`
+    );
 
-const all = [
-...(listing.registered || []),
-...(listing.in_progress || []),
-...(listing.finished || [])
-];
+    const all = [
+        ...(listing.registered || []),
+        ...(listing.in_progress || []),
+        ...(listing.finished || [])
+    ];
 
-const entry = all.find(item => {
-const value = String(item["@id"] || item.url || "");
-return value.endsWith("/" + matchId);
-});
+    const entry = all.find(item => {
+        const value = String(item["@id"] || item.url || "");
+        return value.endsWith("/" + matchId);
+    });
 
-const opponentSlug = clubSlugFromUrl(entry?.opponent);
+    const opponentSlug = clubSlugFromUrl(entry?.opponent);
 
-if (!opponentSlug) {
-throw new Error(
-"Could not verify that The Vortex Order is in match " +
-matchId + "."
-);
-}
+    if (!opponentSlug) {
+        throw new Error(
+            "Could not verify that The Vortex Order is in match " +
+            matchId + "."
+        );
+    }
 
-const profile = await apiGet(
-`${API}/club/${encodeURIComponent(opponentSlug)}`
-);
+    const profile = await apiGet(
+        `${API}/club/${encodeURIComponent(opponentSlug)}`
+    );
 
-return {
-own: null,
-opponent: {
-name: profile.name,
-url: `https://www.chess.com/club/${opponentSlug}`,
-icon: profile.icon
-}
-};
+    return {
+        own: null,
+        opponent: {
+            name: profile.name,
+            url: `https://www.chess.com/club/${opponentSlug}`,
+            icon: profile.icon
+        }
+    };
 }
 
 async function loadMatch(config) {
-const id = matchIdFromConfig(config.id);
+    const id = matchIdFromConfig(config.id);
 
-if (!id) {
-throw new Error("Invalid match ID: " + config.id);
-}
+    if (!id) {
+        throw new Error("Invalid match ID: " + config.id);
+    }
 
-const match = await apiGet(`${API}/match/${id}`);
+    const match = await apiGet(`${API}/match/${id}`);
 
-const { own, opponent } = await findTvoTeam(match, id);
+    const { own, opponent } = await findTvoTeam(match, id);
 
-const opponentSlug = clubSlugFromUrl(
-opponent.url || opponent["@id"]
-);
+    const opponentSlug = clubSlugFromUrl(
+        opponent.url || opponent["@id"]
+    );
 
-let profile = null;
+    let profile = null;
 
-if (opponentSlug) {
-profile = await apiGet(
-`${API}/club/${encodeURIComponent(opponentSlug)}`
-);
-}
+    if (opponentSlug) {
+        profile = await apiGet(
+            `${API}/club/${encodeURIComponent(opponentSlug)}`
+        );
+    }
 
-const settings = match.settings || {};
+    const settings = match.settings || {};
 
-const startTime = toTimestamp(match.start_time || match.start_date);
+    const startTime = toTimestamp(match.start_time || match.start_date);
 
-if (!Number.isFinite(startTime)) {
-throw new Error("Match " + id + " has no valid start date.");
-}
+    if (!Number.isFinite(startTime)) {
+        throw new Error("Match " + id + " has no valid start date.");
+    }
 
-const totalNeeded = Math.max(
-0,
-Number(config.totalNeeded) || 0
-);
+    const totalNeeded = Math.max(
+        0,
+        Number(config.totalNeeded) || 0
+    );
 
-const currentPlayers = own ? playerCount(own) : 0;
+    const currentPlayers = own ? playerCount(own) : 0;
 
-return {
-id,
-opponent:
-(profile && profile.name) ||
-opponent.name ||
-"Opposing club",
-avatar:
-(profile && profile.icon) ||
-opponent.icon ||
-"",
-startTime,
-currentPlayers,
-totalNeeded,
-needed: Math.max(0, totalNeeded - currentPlayers),
-league: config.league || "League",
-stats: [
-daysPerMove(settings),
-ratingRestriction(settings),
-matchVariant(settings, match)
-].join(" · ")
-};
+    return {
+        id,
+        opponent:
+            (profile && profile.name) ||
+            opponent.name ||
+            "Opposing club",
+        avatar:
+            (profile && profile.icon) ||
+            opponent.icon ||
+            "",
+        startTime,
+        currentPlayers,
+        totalNeeded,
+        needed: Math.max(0, totalNeeded - currentPlayers),
+        league: config.league || "League",
+        stats: [
+            daysPerMove(settings),
+            ratingRestriction(settings),
+            matchVariant(settings, match)
+        ].join(" · ")
+    };
 }
 
 /* -------------------- ARENA HELPERS -------------------- */
 
 async function loadArena(config) {
-return {
-...config,
-id: String(config.id || ""),
-startTime: toTimestamp(config.date)
-};
+    return {
+        ...config,
+        id: String(config.id || ""),
+        startTime: toTimestamp(config.date)
+    };
 }
 
 /* -------------------- OVERLAY LINK -------------------- */
 
 function overlayLink(href) {
-return `<a href="${esc(href)}" target="_blank" rel="noopener"><img src="${OVERLAY_IMG}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;" /></a>`;
+    return `<a href="${esc(href)}" target="_blank" rel="noopener"><img src="${OVERLAY_IMG}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;" /></a>`;
 }
 
 /* -------------------- ARENA CARD -------------------- */
 
 function arenaCard(a, idx, now) {
-const start = a.startTime;
-const duration = (Number(a.time) || 24) * 3600000;
-const end = start + duration;
+    const start = a.startTime;
+    const duration = (Number(a.time) || 24) * 3600000;
+    const end = start + duration;
 
-if (!Number.isFinite(start) || !Number.isFinite(end)) {
-return "";
-}
+    if (!Number.isFinite(start) || !Number.isFinite(end)) {
+        return "";
+    }
 
-const status =
-now < start
-? "UPCOMING"
-: now < end
-? "ONGOING"
-: "FINISHED";
+    const status =
+        now < start
+            ? "UPCOMING"
+            : now < end
+                ? "ONGOING"
+                : "FINISHED";
 
-const statusColor =
-status === "ONGOING"
-? "#FA412D"
-: "#81b64c";
+    const statusColor =
+        status === "ONGOING"
+            ? "#FA412D"
+            : "#81b64c";
 
-const stats =
-`${esc(a.control || "3+2")} &sdot; ` +
-`${esc(a.rated || "Rated")} &sdot; ` +
-`${esc(a.time || 24)} hrs`;
+    const stats =
+        `${esc(a.control || "3+2")} &sdot; ` +
+        `${esc(a.rated || "Rated")} &sdot; ` +
+        `${esc(a.time || 24)} hrs`;
 
-return `<div id="ARENA-CARD${idx + 1}" style="border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 245px; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer; position: relative;">
+    return `<div id="ARENA-CARD${idx + 1}" style="border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 245px; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer; position: relative;">
 <div style="grid-column: 1; grid-row: span 3; height: 50px; width: 50px; border-radius: 10px;"><img src="${esc(safeUrl(a.image, DEFAULT_ARENA_IMAGE))}" width="50" height="50" style="border-radius: 10px;" /></div>
 <div style="grid-row: span 3; display: flex; flex-direction: column;">
 <div style="grid-column: 2; grid-row: 1; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Chess Sans;">${esc(a.name)}</div>
@@ -690,30 +690,30 @@ ${overlayLink("https://www.chess.com/play/arena/" + encodeURIComponent(a.id))}
 /* -------------------- DAILY MATCH CARD -------------------- */
 
 function matchCard(m, prefix, idx) {
-const date = formatDate(m.startTime);
+    const date = formatDate(m.startTime);
 
-const now = new Date();
-const today = new Date(
-now.getFullYear(),
-now.getMonth(),
-now.getDate()
-);
+    const now = new Date();
+    const today = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+    );
 
-const days = Math.ceil(
-(m.startTime - today.getTime()) / 86400000
-);
+    const days = Math.ceil(
+        (m.startTime - today.getTime()) / 86400000
+    );
 
-const dateColor =
-days >= 5 ? "#81b64c" :
-days >= 3 ? "#ddb040" :
-"#FA412D";
+    const dateColor =
+        days >= 5 ? "#81b64c" :
+        days >= 3 ? "#ddb040" :
+        "#FA412D";
 
-const needColor =
-m.needed === 0 ? "#81b64c" :
-m.needed < 10 ? "#ddb040" :
-"#FA412D";
+    const needColor =
+        m.needed === 0 ? "#81b64c" :
+        m.needed < 10 ? "#ddb040" :
+        "#FA412D";
 
-return `<div id="${prefix}-CARD${idx + 1}" style="border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 245px; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer; position: relative;">
+    return `<div id="${prefix}-CARD${idx + 1}" style="border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 245px; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer; position: relative;">
 <div style="grid-column: 1; grid-row: span 3; height: 50px; width: 50px; border-radius: 10px;"><img src="${esc(safeUrl(m.avatar, DEFAULT_AVATAR))}" style="border-radius: 10px;" width="50" height="50" /></div>
 <div style="grid-row: span 3; display: flex; flex-direction: column;">
 <div style="font-size: 14px; transition: 0.5s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Chess Sans;">${esc(m.opponent)}</div>
@@ -728,57 +728,57 @@ ${overlayLink("https://www.chess.com/club/matches/" + encodeURIComponent(m.id))}
 /* -------------------- COMPLETE SIDEBAR HTML -------------------- */
 
 function createFragment(
-leagueMatches,
-friendlyMatches,
-arenas,
-slug
+    leagueMatches,
+    friendlyMatches,
+    arenas,
+    slug
 ) {
-const now = Date.now();
+    const now = Date.now();
 
-const maxDaily = 4
+    const maxDaily = 4
 
-const dailyHeight =
-39 + (maxDaily * 62) + ((maxDaily - 1) * 5);
+    const dailyHeight =
+        39 + (maxDaily * 62) + ((maxDaily - 1) * 5);
 
-const validArenas = arenas
-.filter(a =>
-a.id &&
-a.name &&
-Number.isFinite(a.startTime) &&
-a.startTime + (Number(a.time) || 24) * 3600000 > now
-)
-.sort((a, b) => a.startTime - b.startTime)
-.slice(0, 2);
+    const validArenas = arenas
+        .filter(a =>
+            a.id &&
+            a.name &&
+            Number.isFinite(a.startTime) &&
+            a.startTime + (Number(a.time) || 24) * 3600000 > now
+        )
+        .sort((a, b) => a.startTime - b.startTime)
+        .slice(0, 2);
 
-const arenaCardsHtml = validArenas
-.map((a, i) => arenaCard(a, i, now))
-.join("\n");
+    const arenaCardsHtml = validArenas
+        .map((a, i) => arenaCard(a, i, now))
+        .join("\n");
 
-const validLeague = leagueMatches
-.filter(m => m && m.startTime > now)
-.sort((a, b) =>
-a.startTime - b.startTime ||
-a.needed - b.needed
-)
-.slice(0, maxDaily);
+    const validLeague = leagueMatches
+        .filter(m => m && m.startTime > now)
+        .sort((a, b) =>
+            a.startTime - b.startTime ||
+            a.needed - b.needed
+        )
+        .slice(0, maxDaily);
 
-const validFriendly = friendlyMatches
-.filter(m => m && m.startTime > now)
-.sort((a, b) =>
-a.startTime - b.startTime ||
-a.needed - b.needed
-)
-.slice(0, maxDaily);
+    const validFriendly = friendlyMatches
+        .filter(m => m && m.startTime > now)
+        .sort((a, b) =>
+            a.startTime - b.startTime ||
+            a.needed - b.needed
+        )
+        .slice(0, maxDaily);
 
-const leagueCardsHtml = validLeague
-.map((m, i) => matchCard(m, "LEAGUE", i))
-.join("\n");
+    const leagueCardsHtml = validLeague
+        .map((m, i) => matchCard(m, "LEAGUE", i))
+        .join("\n");
 
-const friendlyCardsHtml = validFriendly
-.map((m, i) => matchCard(m, "FRIENDLY", i))
-.join("\n");
+    const friendlyCardsHtml = validFriendly
+        .map((m, i) => matchCard(m, "FRIENDLY", i))
+        .join("\n");
 
-return `<div id="ARENA" style="width: 100%; height: 173px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; row-gap: 5px; margin-bottom: 10px;">
+    return `<div id="ARENA" style="width: 100%; height: 173px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; row-gap: 5px; margin-bottom: 10px;">
 <div id="ARENA-HR" style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 34px; align-items: center; display: flex; width: fit-content;"><img src="https://www.chess.com/bundles/web/images/color-icons/arena-club-multi.svg" width="16" height="16" /><div style="font-family: Chess Sans;">&nbsp;Arena</div></div>
 <div id="CURRENT-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${greenBtn}">Current${overlayLink("https://www.chess.com/clubs/currentevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
 <div id="UPCOMING-BTN" style="position: relative; cursor: pointer; width: 100%; align-items: center; ${glassBtn}">Upcoming${overlayLink("https://www.chess.com/clubs/upcomingevents/" + encodeURIComponent(slug) + "?type=multi-club-arena")}</div>
@@ -802,35 +802,35 @@ return `<div id="ARENA" style="width: 100%; height: 173px; box-sizing: border-bo
 /* -------------------- FETCH CONFIGURATION -------------------- */
 
 async function loadConfiguredMatches(configs, category) {
-const results = await Promise.allSettled(
-configs
-.filter(config => config && config.id)
-.map(config => loadMatch(config))
-);
+    const results = await Promise.allSettled(
+        configs
+            .filter(config => config && config.id)
+            .map(config => loadMatch(config))
+    );
 
-const matches = [];
-const errors = [];
+    const matches = [];
+    const errors = [];
 
-results.forEach((result, index) => {
-if (result.status === "fulfilled") {
-matches.push(result.value);
-} else {
-const config = configs.filter(c => c && c.id)[index];
-errors.push(
-`${category} ${config?.id || ""}: ${result.reason?.message || "Failed"}`
-);
-}
-});
+    results.forEach((result, index) => {
+        if (result.status === "fulfilled") {
+            matches.push(result.value);
+        } else {
+            const config = configs.filter(c => c && c.id)[index];
+            errors.push(
+                `${category} ${config?.id || ""}: ${result.reason?.message || "Failed"}`
+            );
+        }
+    });
 
-return { matches, errors };
+    return { matches, errors };
 }
 
 async function loadConfiguredArenas(configs) {
-return Promise.all(
-configs
-.filter(config => config && config.id && config.name)
-.map(loadArena)
-);
+    return Promise.all(
+        configs
+            .filter(config => config && config.id && config.name)
+            .map(loadArena)
+    );
 }
 
 /* -------------------- GENERATE -------------------- */
@@ -838,102 +838,102 @@ configs
 /* -------------------- GENERATE -------------------- */
 
 $("generate").addEventListener("click", async () => {
-const button = $("generate");
-const copy = $("copy");
-const status = $("status");
+    const button = $("generate");
+    const copy = $("copy");
+    const status = $("status");
 
-button.disabled = true;
-copy.disabled = true;
+    button.disabled = true;
+    copy.disabled = true;
 
-button.textContent = "Fetching…";
-status.className = "status";
-status.textContent = "Loading configuration…";
+    button.textContent = "Fetching…";
+    status.className = "status";
+    status.textContent = "Loading configuration…";
 
-generated = "";
+    generated = "";
 
-try {
-// Load configuration only after clicking Generate.
-const {
-MATCH_CONFIG,
-FRIENDLY_MATCH_CONFIG,
-ARENA_CONFIG,
-} = await import("./config.js");
+    try {
+        // Load configuration only after clicking Generate.
+        const {
+            MATCH_CONFIG,
+            FRIENDLY_MATCH_CONFIG,
+            ARENA_CONFIG,
+        } = await import("./config.js");
 
-status.textContent = "Fetching configured matches and arenas…";
+        status.textContent = "Fetching configured matches and arenas…";
 
-const [
-leagueResult,
-friendlyResult,
-arenas
-] = await Promise.all([
-loadConfiguredMatches(MATCH_CONFIG || [], "League"),
-loadConfiguredMatches(FRIENDLY_MATCH_CONFIG || [], "Friendly"),
-loadConfiguredArenas(ARENA_CONFIG || [])
-]);
+        const [
+            leagueResult,
+            friendlyResult,
+            arenas
+        ] = await Promise.all([
+            loadConfiguredMatches(MATCH_CONFIG || [], "League"),
+            loadConfiguredMatches(FRIENDLY_MATCH_CONFIG || [], "Friendly"),
+            loadConfiguredArenas(ARENA_CONFIG || [])
+        ]);
 
-generated = createFragment(
-leagueResult.matches,
-friendlyResult.matches,
-arenas,
-CLUB_SLUG
-);
+        generated = createFragment(
+            leagueResult.matches,
+            friendlyResult.matches,
+            arenas,
+            CLUB_SLUG
+        );
 
-// Display generated HTML.
-$("output").textContent = generated;
+        // Display generated HTML.
+        $("output").textContent = generated;
 
-// Render the same HTML in the preview.
-$("preview").innerHTML = generated;
+        // Render the same HTML in the preview.
+        $("preview").innerHTML = generated;
 
-copy.disabled = false;
+        copy.disabled = false;
 
-const errors = [
-...leagueResult.errors,
-...friendlyResult.errors
-];
+        const errors = [
+            ...leagueResult.errors,
+            ...friendlyResult.errors
+        ];
 
-if (errors.length) {
-status.className = "status error";
-status.textContent =
-`Generated with ${errors.length} fetch error(s): ` +
-errors.join(" | ");
-} else {
-status.className = "status ok";
-status.textContent =
-`Successfully generated. ` +
-`${leagueResult.matches.length} league matches, ` +
-`${friendlyResult.matches.length} friendly matches and ` +
-`${arenas.length} arenas fetched.`;
-}
+        if (errors.length) {
+            status.className = "status error";
+            status.textContent =
+                `Generated with ${errors.length} fetch error(s): ` +
+                errors.join(" | ");
+        } else {
+            status.className = "status ok";
+            status.textContent =
+                `Successfully generated. ` +
+                `${leagueResult.matches.length} league matches, ` +
+                `${friendlyResult.matches.length} friendly matches and ` +
+                `${arenas.length} arenas fetched.`;
+        }
 
-} catch (error) {
-status.className = "status error";
-status.textContent =
-error.message || "Something went wrong while generating the sidebar.";
+    } catch (error) {
+        status.className = "status error";
+        status.textContent =
+            error.message || "Something went wrong while generating the sidebar.";
 
-console.error("Sidebar generation error:", error);
+        console.error("Sidebar generation error:", error);
 
-} finally {
-button.disabled = false;
-button.textContent = "Generate HTML";
-}
+    } finally {
+        button.disabled = false;
+        button.textContent = "Generate HTML";
+    }
 });
 /* -------------------- COPY -------------------- */
 
 $("copy").addEventListener("click", async () => {
-if (!generated) return;
+    if (!generated) return;
 
-try {
-await navigator.clipboard.writeText(generated);
+    try {
+        await navigator.clipboard.writeText(generated);
 
-$("status").className = "status ok";
-$("status").textContent =
-"Generated HTML copied to clipboard.";
+        $("status").className = "status ok";
+        $("status").textContent =
+            "Generated HTML copied to clipboard.";
 
-} catch {
-$("status").className = "status error";
-$("status").textContent =
-"Clipboard access was blocked. Select and copy the HTML from the output area.";
-}
+    } catch {
+        $("status").className = "status error";
+        $("status").textContent =
+            "Clipboard access was blocked. Select and copy the HTML from the output area.";
+    }
 });
 
 })();
