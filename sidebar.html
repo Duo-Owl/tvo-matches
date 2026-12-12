@@ -190,28 +190,6 @@ hr {
     color: var(--red);
 }
 
-.preview-stage {
-    display: block;
-    overflow-x: auto;
-    overflow-y: visible;
-    width: 100%;
-    min-height: 100px;
-    color: white;
-}
-
-#output {
-    display: block;
-    width: 100%;
-    max-height: 600px;
-    overflow: auto;
-    white-space: pre;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    line-height: 1.5;
-    color: rgba(255,255,255,.85);
-    overflow-wrap: normal;
-}
-
 .setting-label {
     font-family: var(--font-second);
     font-size: 14px;
@@ -259,8 +237,8 @@ hr {
             &nbsp;Preview
         </div>
 
-        <div id="preview" class="small-box preview-stage">
-            Your sidebar will appear here after loading.
+        <div id="preview" class="small-box">
+            Your sidebar will appear here.
         </div>
     </div>
 
@@ -877,7 +855,6 @@ $("generate").addEventListener("click", async () => {
             MATCH_CONFIG,
             FRIENDLY_MATCH_CONFIG,
             ARENA_CONFIG,
-            CLUB_SLUG
         } = await import("./config.js");
 
         status.textContent = "Fetching configured matches and arenas…";
