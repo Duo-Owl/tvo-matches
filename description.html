@@ -689,41 +689,28 @@ ${overlayLink("https://www.chess.com/play/arena/" + encodeURIComponent(a.id))}
 
 /* -------------------- DAILY MATCH CARD -------------------- */
 
-function matchCard(m, prefix, idx) {
-    const date = formatDate(m.startTime);
 
-    const now = new Date();
-    const today = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate()
-    );
+function matchCard(m, idx) {
+    const date = new Date(m.startTime).toLocaleDateString("en-AU", {
+        day: "numeric",
+        month: "short"
+    });
 
-    const days = Math.ceil(
-        (m.startTime - today.getTime()) / 86400000
-    );
+    const href = `https://www.chess.com/club/matches/${encodeURIComponent(m.id)}`;
 
-    const dateColor =
-        days >= 5 ? "#81b64c" :
-        days >= 3 ? "#ddb040" :
-        "#FA412D";
-
-    const needColor =
-        m.needed === 0 ? "#81b64c" :
-        m.needed < 10 ? "#ddb040" :
-        "#FA412D";
-
-    return `<div id="${prefix}-CARD${idx + 1}" style="border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.2); width: 245px; box-sizing: border-box; height: 62px; border-radius: 10px; backdrop-filter: blur(10px); transition: .5s ease; padding: 5px; display: grid; grid-template-columns: 50px minmax(0,1fr); grid-template-rows: repeat(3,1fr); gap: 5px; cursor: pointer; position: relative;">
-<div style="grid-column: 1; grid-row: span 3; height: 50px; width: 50px; border-radius: 10px;"><img src="${esc(safeUrl(m.avatar, DEFAULT_AVATAR))}" style="border-radius: 10px;" width="50" height="50" /></div>
+    return `<div id="LEAGUE-CARD${idx + 1}" style="height: 70px; display: grid; grid-template-columns: 50px minmax(0, 1fr); grid-template-rows: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; padding: 10px; border-radius: 10px; backdrop-filter: blur(5px); background: rgba(0, 0, 0, 0.2); box-shadow: inset 0 .1rem 0 0 rgba(255, 255, 255, .08), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 .1rem .2rem 0 rgba(0, 0, 0, .2), 0 .2rem .4rem 0 rgba(0, 0, 0, .15);">
+<div style="grid-column: 1; grid-row: span 3; height: 50px; width: 50px; border-radius: 10px;"><img src="${esc(safeUrl(m.avatar, DEFAULT_AVATAR))}" style="border-radius: 10px; transition: 0.5s ease;" alt="${esc(m.opponent)}" width="50" height="50" /></div>
 <div style="grid-row: span 3; display: flex; flex-direction: column;">
-<div style="font-size: 14px; transition: 0.5s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Chess Sans;">${esc(m.opponent)}</div>
-<div style="font-size: 12px; color: rgba(255,255,255,.5);">${esc(m.stats)}</div>
-<div style="font-size: 12px; color: rgba(255,255,255,.5);">${esc(m.league)}</div>
+<div style="grid-column: 2; grid-row: 1; font-size: 14px; transition: 0.5s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: Chess Sans; line-height: 1.25;"><a href="${href}" target="_blank" rel="noopener">${esc(m.opponent)}</a></div>
+<div style="grid-column: 2; grid-row: 2; font-size: 12px; color: #7e8c8d; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(m.stats)}</div>
+<div style="grid-column: 2; grid-row: 2; font-size: 12px; color: #7e8c8d; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${esc(m.league)} &sdot; ${date}</div>
 </div>
-<div style="position: absolute; right: 5px; bottom: 5px; font-size: 10px; color: rgba(255,255,255,.85); font-family: Chess Sans;"><span style="color: ${dateColor};">${date}</span> &sdot; <span style="color: ${needColor};" title="${m.currentPlayers} of ${m.totalNeeded} players registered">NEEDS ${m.needed}</span></div>
-${overlayLink("https://www.chess.com/club/matches/" + encodeURIComponent(m.id))}
+<div style="grid-column: 3; grid-row: span 3;">
+<div style="position: relative; margin-top: 8px; margin-bottom: 8px; margin-right: 8px; box-sizing: border-box; cursor: pointer; align-items: center; background: linear-gradient(#81b64c 0%, #5d9948 100%); border: 0; border-radius: 5px; box-shadow: inset 0 1px 0 rgba(178, 224, 104, .4), inset 0 -1px 0 #45753c, inset 0 2px 4px rgba(178, 224, 104, .5), inset 0 -2px 4px rgba(69, 117, 60, .5), 0 1px 2px rgba(0, 0, 0, .14), 0 2px 4px rgba(0, 0, 0, .1); color: #ffffff; font-size: 14px; font-weight: 600; justify-content: center; overflow: hidden; padding: 8px 10px; text-align: center; text-shadow: rgba(0, 0, 0, 0.2) 0px 1px 0px; touch-action: manipulation; word-break: break-word; height: 35px; max-height: 35px; min-width: 66px; display: flex;">Join Now!${overlayLink(href)}</div>
+</div>
 </div>`;
 }
+
 
 /* -------------------- COMPLETE SIDEBAR HTML -------------------- */
 
