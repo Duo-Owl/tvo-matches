@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVO HTML Generator</title>
+
+<style>
+@font-face {
+    font-family: 'Chess Sans';
+    src: url('https://www.chess.com/bundles/web/fonts/chess-sans/chess-sans-800.9f4a2f62.woff2') format('woff2');
+    font-weight: 700;
+}
+
+:root {
+    --gradient-blue: linear-gradient(135deg, #0a0f2c, #0d1b4b, #1a2f6f);
+    --gradient-glass: linear-gradient(to bottom, rgba(255,255,255,.1), rgba(255,255,255,.05));
+    --gradient-glass-light: linear-gradient(to bottom, rgba(255,255,255,.14), rgba(255,255,255,.05));
+    --gradient-green: linear-gradient(180deg, #81B64C 0%, #5D9948 100%);
+    --gradient-green-light: linear-gradient(180deg, color-mix(in srgb,#B2E068,transparent 50%) 0%,transparent 100%),linear-gradient(180deg,#81B64C 0%,#5D9948 100%);
+    --gold: #ddb040;
+    --green: #81b64c;
+    --red: #FA412D;
+    --blue: #4DC3EA;
+    --shade: rgba(0,0,0,.2);
+    --tint: rgba(255,255,255,.2);
+    --text-white: #fff;
+    --text-darker: rgba(255,255,255,.5);
+    --font-main: 'Chess Sans',system-ui,-apple-system,sans-serif;
+    --font-second: -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Helvetica,Arial,sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--gradient-blue);
+    color: var(--text-white);
+    color-scheme: light dark;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    font-family: var(--font-main);
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    flex: 1;
+    background: transparent;
+}
+
+.large-box {
+    padding: 20px;
+    width: 100%;
+    max-width: 750px;
+    background: var(--shade);
+    border: 1px solid var(--tint);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.header-text {
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.small-box {
+    background: var(--shade);
+    border: 1px solid var(--tint);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: var(--font-second);
+    font-size: 15px;
+    color: var(--text-darker);
+    min-width: 0;
+    overflow: auto;
+}
+
+#preview {
+    color: white;
+}
+
+#output {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 600px;
+    line-height: 1.5;
+    color: rgba(255,255,255,.8);
+    user-select: text;
+}
+
+.button-enter {
+    background: var(--gradient-green);
+    font-family: var(--font-main);
+    border-radius: .5rem;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    cursor: pointer;
+    color: white;
+    box-shadow: inset 0 .1rem 0 0 color-mix(in srgb,#B2E068,transparent 60%),inset 0 -.1rem 0 0 #45753C,inset 0 .2rem .4rem 0 color-mix(in srgb,#B2E068,transparent 50%),inset 0 -.2rem .4rem 0 color-mix(in srgb,#45753C,transparent 50%),0 .1rem .2rem 0 rgba(0,0,0,.14),0 .2rem .4rem 0 rgba(0,0,0,.1);
+    width: 100%;
+    border: 0;
+    font-size: 15px;
+    text-shadow: 0 .1rem 0 rgba(0,0,0,.2);
+}
+
+.button-enter:hover {
+    background: var(--gradient-green-light);
+}
+
+.button-enter:disabled,
+.button-copy:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.button-copy {
+    cursor: pointer;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background: var(--gradient-glass);
+    border: 0;
+    border-radius: .5rem;
+    box-shadow: inset 0 .1rem 0 0 rgba(255,255,255,.08),0 .1rem .2rem 0 rgba(0,0,0,.14),0 .2rem .4rem 0 rgba(0,0,0,.1);
+    color: white;
+    font-size: 15px;
+    overflow: hidden;
+    padding: 10px;
+    text-align: center;
+    text-shadow: 0 .1rem 0 rgba(0,0,0,.2);
+    font-family: var(--font-main);
+}
+
+.button-copy:hover {
+    background: var(--gradient-glass-light);
+}
+
+.status {
+    font-family: var(--font-second);
+    font-size: 14px;
+    color: var(--text-darker);
+}
+
+.status.ok {
+    color: var(--green);
+}
+
+.status.error {
+    color: var(--red);
+}
+
+.action-row {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+}
+
+@media(max-width: 500px) {
+    .large-box {
+        padding: 14px;
+        margin-top: 12px;
+    }
+
+    .header-text {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+<main class="main">
+
+    <div class="large-box">
+        <div class="header-text">
+            <img src="https://www.chess.com/bundles/web/images/color-icons/daily.svg" width="24" height="24" alt="">
+            &nbsp;TVO HTML Generator
+        </div>
+
+        <div class="small-box">
+            Configuration is imported automatically from <code>config.js</code>.
+            The generator uses the same match and arena settings as the live widget.
+        </div>
+
+        <div class="action-row">
+            <button id="generate" class="button-enter">Generate HTML</button>
+            <button id="copy" class="button-copy" disabled>Copy HTML</button>
+        </div>
+
+        <div id="status" class="status">Ready to generate.</div>
+    </div>
+
+    <div class="large-box">
+        <div class="header-text">
+            <img src="https://assets-ds.chess.com/color-icons/binoculars.svg" width="24" height="24" alt="">
+            &nbsp;Preview
+        </div>
+
+        <div id="preview" class="small-box">
+            Your generated widget will appear here.
+        </div>
+    </div>
+
+    <div class="large-box">
+        <div class="header-text">
+            <img src="https://assets-flair.chess.com/image/Chess/computer/flair.6f52a992.webp" width="24" height="24" alt="">
+            &nbsp;HTML
+        </div>
+
+        <div id="output" class="small-box">
+            Your generated HTML will appear here.
+        </div>
+    </div>
+
+</main>
+
+<script type="module">
+import {
+    MATCH_CONFIG,
+    FRIENDLY_MATCH_CONFIG,
+    ARENA_CONFIG
+} from "./config.js";
+
+(() => {
+"use strict";
+
+/* -------------------- CONFIGURATION -------------------- */
+
+const CLUB_SLUG = "the-vortex-order";
+const API = "https://api.chess.com/pub";
+
+const MAX_VISIBLE_MATCHES = 4;
+const MAX_VISIBLE_ARENAS = 2;
+
+const DAILY_ICON = "https://www.chess.com/bundles/web/images/color-icons/daily.svg";
+const ARENA_ICON = "https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Duo-Owl/phpqafk0i5lb5ou34ZUzBW.png";
+const JOIN_OVERLAY = "https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/Duo-Owl/phpqafk0i5lb5ou34ZUzBW.png";
+const DEFAULT_AVATAR = "https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif";
+
+const $ = id => document.getElementById(id);
+
+let generated = "";
+
+/* -------------------- API -------------------- */
+
+function jsonp(url) {
+    return new Promise((resolve, reject) => {
+        const callback = "chessApiCallback_" + Math.random().toString(36).slice(2);
+        const script = document.createElement("script");
+
+        const timer = setTimeout(
+            () => finish(new Error("Chess.com API request timed out.")),
+            15000
+        );
+
+        function finish(error, data) {
+            clearTimeout(timer);
+
+            try {
+                delete window[callback];
+            } catch {
+                window[callback] = undefined;
+            }
+
+            script.remove();
+            error ? reject(error) : resolve(data);
+        }
+
+        window[callback] = data => finish(null, data);
+        script.onerror = () => finish(new Error("Chess.com API request failed."));
+        script.src = url + (url.includes("?") ? "&" : "?") + "callback=" + callback;
+
+        document.head.appendChild(script);
+    });
+}
+
+async function apiGet(url) {
+    try {
+        const response = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) {
+            throw new Error("Chess.com API returned HTTP " + response.status + ".");
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        try {
+            return await jsonp(url);
+        } catch {
+            throw new Error(error.message || "Unable to reach the Chess.com API.");
+        }
+    }
+}
+
+/* -------------------- HELPERS -------------------- */
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
+}
+
+function clubSlugFromUrl(value) {
+    if (!value) return "";
+
+    try {
+        const url = new URL(value);
+        const match = url.pathname.match(/\/club\/([^/]+)/i);
+        return match ? decodeURIComponent(match[1]).toLowerCase() : "";
+    } catch {
+        return "";
+    }
+}
+
+function matchId(value) {
+    const text = String(value ?? "");
+    const match = text.match(/(\d+)(?:\/)?$/);
+    return match ? match[1] : text;
+}
+
+function formatDate(timestamp) {
+    if (!timestamp) return "Date TBC";
+
+    return new Date(Number(timestamp) * 1000).toLocaleDateString("en-AU", {
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC"
+    });
+}
+
+function formatArenaDate(value) {
+    if (!value) return "Date TBC";
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+
+    return date.toLocaleDateString("en-AU", {
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC"
+    });
+}
+
+function daysPerMove(settings = {}) {
+    const raw = String(settings.time_control || "").trim();
+    const fraction = raw.match(/(?:^|\/)(\d+)\s*$/);
+
+    if (fraction) {
+        const days = Number(fraction[1]) / 86400;
+
+        if (Number.isFinite(days) && days > 0) {
+            return (Number.isInteger(days) ? days : Number(days.toFixed(2))) + " d/m";
+        }
+    }
+
+    if (settings.time_class === "daily" && settings.time_control) {
+        return settings.time_control + " d/m";
+    }
+
+    return settings.time_class || "Time control TBC";
+}
+
+function ratingRestriction(settings = {}) {
+    const min = Number(settings.min_rating || 0);
+    const max = Number(settings.max_rating || 0);
+
+    if (!min && !max) return "Open";
+    if (min && max) return min + "–" + max;
+    if (min) return min + "+";
+
+    return "U" + max;
+}
+
+function matchVariant(settings = {}, match = {}) {
+    const rules = String(settings.rules || "").toLowerCase();
+
+    if (rules.includes("960")) return "Chess960";
+
+    if (settings.initial_setup || match.initial_setup) {
+        return "Custom Position";
+    }
+
+    if (!rules || rules === "chess" || rules === "standard") {
+        return "Standard";
+    }
+
+    return rules.charAt(0).toUpperCase() + rules.slice(1);
+}
+
+function getMatchIdFromEntry(entry) {
+    const source = entry["@id"] || entry.url || entry.id || "";
+    const found = String(source).match(/(\d+)(?:\/)?$/);
+    return found ? found[1] : "";
+}
+
+/* -------------------- MATCH FETCHING -------------------- */
+
+async function loadMatch(config) {
+    const id = matchId(config.id);
+
+    if (!id) {
+        throw new Error("A match configuration is missing its ID.");
+    }
+
+    const match = await apiGet(`${API}/match/${id}`);
+
+    if (!match || !match.teams || !match.teams.team1 || !match.teams.team2) {
+        throw new Error("Match " + id + " does not expose both teams.");
+    }
+
+    const team1 = match.teams.team1;
+    const team2 = match.teams.team2;
+
+    const slug1 = clubSlugFromUrl(team1.url || team1["@id"]);
+    const slug2 = clubSlugFromUrl(team2.url || team2["@id"]);
+
+    let opponent;
+
+    if (slug1 === CLUB_SLUG) {
+        opponent = team2;
+    } else if (slug2 === CLUB_SLUG) {
+        opponent = team1;
+    } else {
+        throw new Error("The Vortex Order is not listed as a team in match " + id + ".");
+    }
+
+    const opponentSlug = clubSlugFromUrl(opponent.url || opponent["@id"]);
+
+    let profile = null;
+
+    if (opponentSlug) {
+        profile = await apiGet(`${API}/club/${opponentSlug}`);
+    }
+
+    const settings = match.settings || {};
+
+    return {
+        id,
+        name: (profile && profile.name) || opponent.name || "Opposing club",
+        avatar: (profile && profile.icon) || opponent.icon || DEFAULT_AVATAR,
+        url: match.url || `https://www.chess.com/club/matches/${id}`,
+        league: config.league || "League",
+        totalNeeded: config.totalNeeded || "",
+        pace: daysPerMove(settings),
+        rating: ratingRestriction(settings),
+        variant: matchVariant(settings, match),
+        date: formatDate(match.start_time),
+        startTime: Number(match.start_time || 0)
+    };
+}
+
+async function loadMatchGroup(configs, label) {
+    const results = [];
+
+    for (const config of configs) {
+        try {
+            const match = await loadMatch(config);
+            results.push(match);
+        } catch (error) {
+            console.warn(label + " match could not be loaded:", config, error);
+        }
+    }
+
+    return results
+        .sort((a, b) => a.startTime - b.startTime)
+        .slice(0, MAX_VISIBLE_MATCHES);
+}
+
+/* -------------------- MATCH CARD HTML -------------------- */
+
+function matchCard(match) {
+    const avatar = esc(match.avatar || DEFAULT_AVATAR);
+    const url = esc(match.url);
+
+    const requirement = match.totalNeeded
+        ? ` &sdot; ${esc(match.totalNeeded)} needed`
+        : "";
+
+    return `
+<div style="height:70px;display:grid;grid-template-columns:50px minmax(0,1fr);grid-template-rows:repeat(3,1fr);gap:5px;margin-bottom:10px;padding:10px;border-radius:10px;backdrop-filter:blur(5px);background:rgba(0,0,0,.2);box-shadow:inset 0 .1rem 0 0 rgba(255,255,255,.08),inset 0 -3px 0 rgba(0,0,0,.3),0 .1rem .2rem 0 rgba(0,0,0,.2),0 .2rem .4rem 0 rgba(0,0,0,.15);">
+    <div style="grid-column:1;grid-row:span 3;height:50px;width:50px;border-radius:10px;">
+        <img src="${avatar}" alt="${esc(match.name)}" width="50" height="50" style="width:50px;height:50px;object-fit:cover;border-radius:10px;">
+    </div>
+    <div style="grid-column:2;grid-row:span 3;display:flex;flex-direction:column;min-width:0;">
+        <div style="font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Chess Sans;">
+            <a href="${url}" target="_blank" rel="noopener" style="color:#ddb040;text-decoration:none;">${esc(match.name)}</a>
+        </div>
+        <div style="font-size:12px;color:#7e8c8d;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            ${esc(match.pace)} &sdot; ${esc(match.rating)} &sdot; ${esc(match.variant)}
+        </div>
+        <div style="font-size:12px;color:#7e8c8d;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            ${esc(match.league)} &sdot; ${esc(match.date)}${requirement}
+        </div>
+    </div>
+    <div style="grid-column:3;grid-row:span 3;display:flex;align-items:center;">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;font-family:Chess Sans;cursor:pointer;background:linear-gradient(#81b64c 0%,#5d9948 100%);border:0;border-radius:5px;box-shadow:inset 0 1px 0 rgba(178,224,104,.4),inset 0 -1px 0 #45753c,0 1px 2px rgba(0,0,0,.14);color:#fff;font-size:14px;font-weight:600;overflow:hidden;padding:8px 10px;text-align:center;height:35px;min-width:66px;">
+            Join Now!
+            <a href="${url}" target="_blank" rel="noopener" style="position:absolute;inset:0;">
+                <img src="${JOIN_OVERLAY}" alt="" style="width:100%;height:100%;opacity:0;">
+            </a>
+        </div>
+    </div>
+</div>`;
+}
+
+/* -------------------- ARENA CARDS -------------------- */
+
+function arenaTimestamp(value) {
+    if (typeof value === "number") {
+        return value < 1000000000000 ? value * 1000 : value;
+    }
+
+    const parsed = new Date(value).getTime();
+    return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function arenaCard(arena, index, now) {
+    const start = arenaTimestamp(arena.date || arena.startTime || arena.start);
+    const duration = Number(arena.duration || 60);
+    const end = start + duration * 60 * 1000;
+
+    const status = !start || now < start
+        ? "UPCOMING"
+        : now < end
+            ? "ONGOING"
+            : "FINISHED";
+
+    if (status === "FINISHED") return "";
+
+    const statusColor = status === "ONGOING" ? "#FA412D" : "#81b64c";
+    const title = arena.name || ("Arena " + (index + 1));
+
+    const arenaUrl = arena.url ||
+        `https://www.chess.com/club/upcomingevents/${CLUB_SLUG}?type=multi-club-arena`;
+
+    const details = [
+        arena.league,
+        arena.control,
+        arena.rated === false ? "Unrated" : "Rated",
+        arena.duration ? arena.duration + " min" : ""
+    ].filter(Boolean).join(" &sdot; ");
+
+    return `
+<div style="position:relative;min-width:0;padding:10px;border-radius:10px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 .1rem 0 rgba(255,255,255,.08),0 .1rem .2rem rgba(0,0,0,.2);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;">
+        <div style="font-family:Chess Sans;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(title)}</div>
+        <div style="font-size:10px;font-family:Chess Sans;color:${statusColor};white-space:nowrap;">${status}</div>
+    </div>
+    <div style="font-size:12px;color:#7e8c8d;line-height:1.4;">${esc(details || "Arena")}</div>
+    <div style="font-size:12px;color:#7e8c8d;margin-top:5px;">${esc(formatArenaDate(start))}</div>
+    <a href="${esc(arenaUrl)}" target="_blank" rel="noopener" style="position:absolute;inset:0;"></a>
+</div>`;
+}
+
+function buildArenaSection(configs) {
+    const now = Date.now();
+
+    const eligible = configs
+        .map((arena, index) => ({ arena, index }))
+        .filter(({ arena }) => {
+            const start = arenaTimestamp(arena.date || arena.startTime || arena.start);
+            const duration = Number(arena.duration || 60);
+            const end = start + duration * 60 * 1000;
+            return !start || now < end;
+        })
+        .sort((a, b) =>
+            arenaTimestamp(a.arena.date || a.arena.startTime || a.arena.start) -
+            arenaTimestamp(b.arena.date || b.arena.startTime || b.arena.start)
+        )
+        .slice(0, MAX_VISIBLE_ARENAS);
+
+    const cards = eligible
+        .map(({ arena, index }) => arenaCard(arena, index, now))
+        .filter(Boolean)
+        .join("");
+
+    if (!cards) return "";
+
+    return `
+<div id="ARENA" style="width:100%;margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-family:Chess Sans;font-size:16px;">
+        <img src="${ARENA_ICON}" width="20" height="20" alt="">
+        <span>#ARENA</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+        ${cards}
+    </div>
+</div>`;
+}
+
+/* -------------------- DAILY SECTIONS -------------------- */
+
+function buildDailySection(title, configs, matches, icon) {
+    const cards = matches.map(matchCard).join("");
+
+    return `
+<div style="width:100%;margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-family:Chess Sans;font-size:16px;">
+        <img src="${icon}" width="20" height="20" alt="">
+        <span>${esc(title)}</span>
+    </div>
+    ${cards || `<div style="font-size:13px;color:#7e8c8d;padding:8px;">No upcoming matches configured.</div>`}
+</div>`;
+}
+
+/* -------------------- OUTPUT -------------------- */
+
+function buildHtml(leagueMatches, friendlyMatches, arenaConfig) {
+    return `
+<div id="TVO-MATCHES" style="width:100%;font-family:Chess Sans,system-ui,sans-serif;color:#fff;">
+    ${buildArenaSection(arenaConfig)}
+    <div id="DAILY" style="width:100%;">
+        ${buildDailySection("LEAGUE MATCHES", MATCH_CONFIG, leagueMatches, DAILY_ICON)}
+        ${buildDailySection("FRIENDLY MATCHES", FRIENDLY_MATCH_CONFIG, friendlyMatches, DAILY_ICON)}
+    </div>
+</div>`.trim();
+}
+
+/* -------------------- GENERATE -------------------- */
+
+$("generate").addEventListener("click", async () => {
+    const button = $("generate");
+    const copyButton = $("copy");
+    const status = $("status");
+
+    button.disabled = true;
+    copyButton.disabled = true;
+    button.textContent = "Fetching…";
+
+    status.className = "status";
+    status.textContent = "Fetching league matches…";
+
+    try {
+        if (!Array.isArray(MATCH_CONFIG) ||
+            !Array.isArray(FRIENDLY_MATCH_CONFIG) ||
+            !Array.isArray(ARENA_CONFIG)) {
+            throw new Error("One or more configuration exports are not valid arrays.");
+        }
+
+        const leagueMatches = await loadMatchGroup(
+            MATCH_CONFIG,
+            "League"
+        );
+
+        status.textContent = "League matches loaded. Fetching friendly matches…";
+
+        const friendlyMatches = await loadMatchGroup(
+            FRIENDLY_MATCH_CONFIG,
+            "Friendly"
+        );
+
+        status.textContent = "Building HTML…";
+
+        generated = buildHtml(
+            leagueMatches,
+            friendlyMatches,
+            ARENA_CONFIG
+        );
+
+        $("output").textContent = generated;
+        $("preview").innerHTML = generated;
+
+        copyButton.disabled = false;
+
+        status.className = "status ok";
+        status.textContent = "HTML generated successfully.";
+
+    } catch (error) {
+        console.error(error);
+
+        status.className = "status error";
+        status.textContent = error.message || "Something went wrong.";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Generate HTML";
+    }
+});
+
+/* -------------------- COPY -------------------- */
+
+$("copy").addEventListener("click", async () => {
+    if (!generated) return;
+
+    try {
+        await navigator.clipboard.writeText(generated);
+
+        $("status").className = "status ok";
+        $("status").textContent = "HTML copied to clipboard.";
+
+    } catch {
+        $("status").className = "status error";
+        $("status").textContent = "Clipboard access was blocked. Select and copy the HTML from the output area.";
+    }
+});
+
+})();
+</script>
+</body>
+</html>
