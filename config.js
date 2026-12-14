@@ -44,12 +44,12 @@ export const MATCH_CONFIG = [
           date: "2026-12-20T04:00:00+11:00",
           image: "https://images.chesscomfiles.com/chess-flair/chess/blitz.svg" },
      
-        { id: "31272002",
-          name: "⚡Black Hole Blitz™ | December Edition - Week 2 Arena",
+        { id: "31303434",
+          name: "⚡Black Hole Blitz™ | December Edition - Week 3 Arena",
           league: "TVL",
           control: "3+2",
           rated: "Rated",
           time: 24,
-          date: "2026-12-13T11:00:00+11:00",
+          date: "2026-12-20T11:00:00+11:00",
           image: "https://images.chesscomfiles.com/chess-flair/chess/blitz.svg" }
     ];
