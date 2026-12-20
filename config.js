@@ -1,18 +1,18 @@
 export const MATCH_CONFIG = [
-        { id: "5011760", league: "TCMAC", totalNeeded: 19 },
-        { id: "5008518", league: "1WL", totalNeeded: 15 },
-        { id: "5008872", league: "1WL", totalNeeded: 19 },
-        { id: "5008818", league: "TCMAC", totalNeeded: 19 },
-        { id: "5011794", league: "TCMAC", totalNeeded: 10 },
-        { id: "5007308", league: "PCL", totalNeeded: 10 }
+        { id: "5011744", league: "PCL", totalNeeded: 25 },
+        { id: "5011050", league: "1WL", totalNeeded: 17 },
+        { id: "5011760", league: "TCMAC", totalNeeded: 20 },
+        { id: "5010580", league: "1WL", totalNeeded: 18 },
+        { id: "5010832", league: "TCMAC", totalNeeded: 15 },
+        { id: "5014736", league: "TMCL", totalNeeded: 50 }
     ];
 
     export const FRIENDLY_MATCH_CONFIG = [
-        { id: "5011566", league: "Friendly", totalNeeded: 70 },
         { id: "5010478", league: "Friendly", totalNeeded: 40 },
-        { id: "5012236", league: "Friendly", totalNeeded: 30 },
-        { id: "5013296", league: "Friendly", totalNeeded: 13 },
-        { id: "5011568", league: "Friendly", totalNeeded: 4 },
+        { id: "5012236", league: "Friendly", totalNeeded: 34 },
+        { id: "5012236", league: "Friendly", totalNeeded: 13 },
+        { id: "", league: "Friendly", totalNeeded: 0 },
+        { id: "", league: "Friendly", totalNeeded: 0 },
         { id: "", league: "Friendly", totalNeeded: 0 }
     ];
  
