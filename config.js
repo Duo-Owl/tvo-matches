@@ -8,11 +8,11 @@ export const MATCH_CONFIG = [
     ];
 
     export const FRIENDLY_MATCH_CONFIG = [
-        { id: "5010478", league: "Friendly", totalNeeded: 40 },
-        { id: "5012236", league: "Friendly", totalNeeded: 34 },
-        { id: "5012236", league: "Friendly", totalNeeded: 13 },
-        { id: "", league: "Friendly", totalNeeded: 0 },
-        { id: "", league: "Friendly", totalNeeded: 0 },
+        { id: "5015800", league: "Friendly", totalNeeded: 150 },
+        { id: "5012236", league: "Friendly", totalNeeded: 38 },
+        { id: "5009224", league: "Friendly", totalNeeded: 27 },
+        { id: "5013296", league: "Friendly", totalNeeded: 17 },
+        { id: "5015420", league: "Friendly", totalNeeded: 11 },
         { id: "", league: "Friendly", totalNeeded: 0 }
     ];
  
